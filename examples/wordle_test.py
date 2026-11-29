@@ -53,24 +53,29 @@ class WordleTests(BaseCase):
         if self.headless:
             self.goto_if_not_url("about:blank")
             self.skip("Skip this test in headless mode!")
+        if not self.ad_block_on:
+            self.get_new_driver(ad_block_on=True)
         self.goto("https://www.nytimes.com/games/wordle/index.html")
         self.sleep(0.5)
         self.click_if_visible("button.purr-blocker-card__button", timeout=1)
-        self.sleep(0.2)
+        self.sleep(0.4)
         self.click_if_visible('button:contains("Play")', timeout=2)
-        self.sleep(0.2)
+        self.sleep(0.4)
         self.click_if_visible('button[class*="Skip-module"]', timeout=4)
         self.sleep(0.2)
         self.click_if_visible('svg[data-testid="icon-close"]', timeout=2)
         self.sleep(0.2)
         self.remove_elements('div[class*="Ad-module]')
+        self.sleep(1)
         self.initialize_word_list()
         random.seed()
         word = random.choice(self.word_list)
         num_attempts = 0
         found_word = False
+        self.click_if_visible('[data-testid*="editor-welcome"]', timeout=1.5)
         self.wait_for_element('button[data-key]')
-        self.sleep(0.7)
+        self.sleep(0.5)
+        self.click_if_visible('[data-testid*="editor-welcome"]', timeout=1)
         for attempt in range(6):
             num_attempts += 1
             if len(self.word_list) == 0:
