@@ -6,10 +6,13 @@ import itertools
 import json
 import logging
 import os
+import platform
+import re
 import sys
 import types
 import warnings
 import websockets
+from dataclasses import dataclass
 from websockets.protocol import State
 from seleniumbase.fixtures import constants
 from seleniumbase.fixtures import shared_utils
@@ -127,6 +130,21 @@ class Transaction(asyncio.Future):
             f"success: {success}>"
         )
         return fmt
+
+
+@dataclass
+class UAMetadataConfig:
+    platform: str | None = None
+    platform_version: str | None = None
+    architecture: str | None = None
+    bitness: str | None = None
+    model: str | None = None
+    mobile: bool | None = None
+    wow64: bool | None = None
+    form_factors: list[str] | None = None
+    grease_brand: str | None = None
+    grease_major_version: str | None = None
+    grease_full_version: str | None = None
 
 
 class CantTouchThis(type):
@@ -357,22 +375,183 @@ class Connection(metaclass=CantTouchThis):
         """Sets the Timezone via set_timezone_override."""
         await self.send(cdp.emulation.set_timezone_override(timezone))
 
+    _VERSION_PATTERNS = (
+        ("Chromium", r"Chrome/([^\s]+)"),
+        ("Chromium", r"Chromium/([^\s]+)"),
+    )
+    _MAC_OS_VERSION_RE = re.compile(r"Mac OS X\s+([0-9_]+)")
+    _WINDOWS_RE = re.compile(r"Windows\s+([0-9.]+)")
+    _LINUX_RE = re.compile(r"Linux\s+([0-9.]+)")
+
+    def _build_user_agent_metadata(
+        self,
+        user_agent: str,
+        platform_override: str | None = None,
+        config: UAMetadataConfig | None = None,
+    ):
+        cfg = config or UAMetadataConfig()
+        detected_brands: list[tuple[str, str, str]] = []
+        for brand_name, pattern in self._VERSION_PATTERNS:
+            match = re.search(pattern, user_agent)
+            if match:
+                full_ver = match.group(1)
+                major_ver = full_ver.split(".", 1)[0]
+                detected_brands.append((brand_name, major_ver, full_ver))
+        if (
+            cfg.grease_brand
+            and cfg.grease_major_version
+            and cfg.grease_full_version
+        ):
+            detected_brands.append(
+                (
+                    cfg.grease_brand,
+                    cfg.grease_major_version,
+                    cfg.grease_full_version,
+                )
+            )
+        brands = [
+            cdp.emulation.UserAgentBrandVersion(brand=name, version=major)
+            for name, major, _ in detected_brands
+        ]
+        full_version_list = [
+            cdp.emulation.UserAgentBrandVersion(brand=name, version=full)
+            for name, _, full in detected_brands
+        ]
+        parsed_platform = self._detect_platform(user_agent)
+        ua_platform = platform_override or cfg.platform or parsed_platform
+        parsed_mobile = (("Mobile" in user_agent) if user_agent else False)
+        is_mobile = cfg.mobile if cfg.mobile is not None else parsed_mobile
+        if cfg.platform_version:
+            platform_version = cfg.platform_version
+        elif ua_platform == "macOS":
+            mac_ver = platform.mac_ver()[0]
+            platform_version = mac_ver or platform.release()
+        else:
+            platform_version = (
+                self._detect_os_version(user_agent)
+                or platform.release()
+            )
+        model = (
+            cfg.model
+            if cfg.model is not None
+            else ""
+        )
+        architecture = (
+            cfg.architecture or self._detect_architecture(user_agent)
+        )
+        bitness = cfg.bitness or self._detect_bitness(user_agent)
+        wow64 = cfg.wow64 if cfg.wow64 is not None else False
+        form_factors = (
+            cfg.form_factors
+            if cfg.form_factors is not None
+            else (["Mobile"] if is_mobile else ["Desktop"])
+        )
+        ua_kwargs: dict[str, Any] = {
+            "brands": brands,
+            "full_version_list": full_version_list,
+            "platform": ua_platform,
+            "platform_version": platform_version,
+            "architecture": architecture,
+            "model": model,
+            "mobile": bool(is_mobile),
+            "bitness": bitness,
+            "wow64": bool(wow64),
+        }
+        sig = inspect.signature(cdp.emulation.UserAgentMetadata)
+        if "form_factors" in sig.parameters:
+            ua_kwargs["form_factors"] = form_factors
+        elif "formFactors" in sig.parameters:
+            ua_kwargs["formFactors"] = form_factors
+        metadata = cdp.emulation.UserAgentMetadata(**ua_kwargs)
+        if (
+            "form_factors" not in ua_kwargs
+            and "formFactors" not in ua_kwargs
+        ):
+            if hasattr(metadata, "form_factors"):
+                metadata.form_factors = form_factors
+            elif hasattr(metadata, "formFactors"):
+                metadata.formFactors = form_factors
+        return metadata
+
+    def _detect_architecture(self, user_agent: str) -> str:
+        machine = platform.machine().lower()
+        if (
+            "arm" in machine
+            or "aarch64" in machine
+            or "Macintosh" in user_agent
+        ):
+            return "arm"
+        if "x86" in machine or "amd64" in machine or "x86_64" in machine:
+            return "x86"
+        return machine
+
+    def _detect_bitness(self, user_agent: str) -> str:
+        if (
+            "WOW64" in user_agent
+            or "Win64" in user_agent
+            or "x86_64" in user_agent
+            or "arm64" in user_agent.lower()
+        ):
+            return "64"
+        return "64" if platform.architecture()[0] == "64bit" else "32"
+
+    def _detect_platform(self, user_agent: str) -> str | None:
+        if "Macintosh" in user_agent or "Mac OS" in user_agent:
+            return "macOS"
+        if "Windows" in user_agent:
+            return "Windows"
+        if "Linux" in user_agent:
+            return "Linux"
+        return None
+
+    def _detect_os_version(self, user_agent: str) -> str | None:
+        mac_match = self._MAC_OS_VERSION_RE.search(user_agent)
+        if mac_match:
+            return mac_match.group(1).replace("_", ".")
+
+        win_match = self._WINDOWS_RE.search(user_agent)
+        if win_match:
+            return win_match.group(1)
+
+        linux_match = self._LINUX_RE.search(user_agent)
+        if linux_match:
+            return linux_match.group(1)
+
+        return None
+
     async def set_user_agent(
         self,
         user_agent: str | None = "",
         accept_language: str | None = None,
         platform: str | None = None,  # navigator.platform
+        user_agent_metadata: cdp.emulation.UserAgentMetadata | None = None,
     ):
-        """Sets the User Agent via set_user_agent_override."""
+        """Sets the User Agent and Client Hints metadata."""
         if not user_agent:
             user_agent = ""
         if accept_language:
             accept_language, _ = shared_utils.normalize_locale(accept_language)
-        await self.send(cdp.network.set_user_agent_override(
-            user_agent=user_agent,
-            accept_language=accept_language,
-            platform=platform,
-        ))
+        try:
+            if user_agent and user_agent_metadata is None:
+                user_agent_metadata = (
+                    self._build_user_agent_metadata(user_agent, platform)
+                )
+            await self.send(
+                cdp.network.set_user_agent_override(
+                    user_agent=user_agent,
+                    accept_language=accept_language,
+                    platform=platform,
+                    user_agent_metadata=user_agent_metadata,
+                )
+            )
+        except Exception:
+            await self.send(
+                cdp.network.set_user_agent_override(
+                    user_agent=user_agent,
+                    accept_language=accept_language,
+                    platform=platform,
+                )
+            )
 
     async def set_geolocation(self, geolocation: tuple | None = None):
         """Sets the User Agent via set_geolocation_override."""
