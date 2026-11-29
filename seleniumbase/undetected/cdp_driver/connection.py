@@ -142,9 +142,10 @@ class UAMetadataConfig:
     mobile: bool | None = None
     wow64: bool | None = None
     form_factors: list[str] | None = None
-    grease_brand: str | None = None
-    grease_major_version: str | None = None
-    grease_full_version: str | None = None
+    major_version: str | None = None
+    full_version: str | None = None
+    # Each tuple: (brand_name, major_version, full_version)
+    extra_brands: list[tuple[str, str, str]] | None = None
 
 
 class CantTouchThis(type):
@@ -375,52 +376,127 @@ class Connection(metaclass=CantTouchThis):
         """Sets the Timezone via set_timezone_override."""
         await self.send(cdp.emulation.set_timezone_override(timezone))
 
-    _VERSION_PATTERNS = (
-        ("Chromium", r"Chrome/([^\s]+)"),
-        ("Chromium", r"Chromium/([^\s]+)"),
-    )
-    _MAC_OS_VERSION_RE = re.compile(r"Mac OS X\s+([0-9_]+)")
-    _WINDOWS_RE = re.compile(r"Windows\s+([0-9.]+)")
-    _LINUX_RE = re.compile(r"Linux\s+([0-9.]+)")
-
     def _build_user_agent_metadata(
         self,
         user_agent: str,
         platform_override: str | None = None,
         config: UAMetadataConfig | None = None,
+        is_google_chrome: bool | None = None,
     ):
+        _version_patterns = (
+            ("Google Chrome", r"Chrome/([^\s]+)"),
+            ("Chromium", r"Chromium/([^\s]+)"),
+        )
+        if not is_google_chrome:
+            _version_patterns = (
+                ("Chromium", r"Chromium/([^\s]+)"),
+                ("Microsoft Edge", r"Edg/([^\s]+)"),
+                ("Opera", r"Opera/([^\s]+)"),
+                ("Brave", r"Brave/([^\s]+)"),
+            )
         cfg = config or UAMetadataConfig()
+        has_chromium_ua = "Chromium/" in user_agent
         detected_brands: list[tuple[str, str, str]] = []
-        for brand_name, pattern in self._VERSION_PATTERNS:
+        for brand_name, pattern in _version_patterns:
+            if brand_name == "Google Chrome" and has_chromium_ua:
+                continue
             match = re.search(pattern, user_agent)
             if match:
-                full_ver = match.group(1)
-                major_ver = full_ver.split(".", 1)[0]
+                full_ver = cfg.full_version or match.group(1)
+                major_ver = (
+                    cfg.major_version
+                    or full_ver.split(".", 1)[0]
+                )
                 detected_brands.append((brand_name, major_ver, full_ver))
-        if (
-            cfg.grease_brand
-            and cfg.grease_major_version
-            and cfg.grease_full_version
-        ):
-            detected_brands.append(
-                (
-                    cfg.grease_brand,
-                    cfg.grease_major_version,
-                    cfg.grease_full_version,
+        if cfg.extra_brands is not None:
+            brand_entries = list(cfg.extra_brands)
+            existing_names = {entry[0] for entry in brand_entries}
+            for entry in detected_brands:
+                if entry[0] not in existing_names:
+                    brand_entries.append(entry)
+                    existing_names.add(entry[0])
+        else:
+            ordered: list[tuple[str, str, str]] = []
+            primary_entry = (
+                next(
+                    (
+                        b
+                        for b in detected_brands
+                        if b[0] == "Google Chrome"
+                    ),
+                    None,
+                )
+                or next(
+                    (
+                        b
+                        for b in detected_brands
+                        if b[0] == "Chromium"
+                    ),
+                    None,
+                )
+                or next(
+                    (
+                        b
+                        for b in detected_brands
+                        if b[0] == "Microsoft Edge"
+                    ),
+                    None,
                 )
             )
+            other_entries = [
+                b for b in detected_brands if b is not primary_entry
+            ]
+            has_chromium = any(
+                b[0] == "Chromium" for b in detected_brands
+            )
+            if primary_entry and not has_chromium:
+                ordered.append(
+                    (
+                        "Chromium",
+                        primary_entry[1],
+                        primary_entry[2],
+                    )
+                )
+            if primary_entry:
+                ver_str = primary_entry[1]
+                major_num = (
+                    int(ver_str) if ver_str.isdigit() else 0
+                )
+                grease_char = chr(ord("A") + (major_num % 26))
+                grease_name = f"Not.{grease_char}/Brand"
+                grease_major = str((major_num % 90) + 10)
+                ordered.append(
+                    (
+                        grease_name,
+                        grease_major,
+                        f"{grease_major}.0.0.0",
+                    )
+                )
+            ordered.extend(other_entries)
+            if primary_entry:
+                ordered.append(primary_entry)
+            brand_entries = []
+            seen_names: set[str] = set()
+            for entry in ordered:
+                if entry[0] not in seen_names:
+                    brand_entries.append(entry)
+                    seen_names.add(entry[0])
         brands = [
             cdp.emulation.UserAgentBrandVersion(brand=name, version=major)
-            for name, major, _ in detected_brands
+            for name, major, _ in brand_entries
         ]
         full_version_list = [
             cdp.emulation.UserAgentBrandVersion(brand=name, version=full)
-            for name, _, full in detected_brands
+            for name, _, full in brand_entries
         ]
         parsed_platform = self._detect_platform(user_agent)
         ua_platform = platform_override or cfg.platform or parsed_platform
-        parsed_mobile = (("Mobile" in user_agent) if user_agent else False)
-        is_mobile = cfg.mobile if cfg.mobile is not None else parsed_mobile
+        parsed_mobile = (
+            ("Mobile" in user_agent) if user_agent else False
+        )
+        is_mobile = (
+            cfg.mobile if cfg.mobile is not None else parsed_mobile
+        )
         if cfg.platform_version:
             platform_version = cfg.platform_version
         elif ua_platform == "macOS":
@@ -431,11 +507,7 @@ class Connection(metaclass=CantTouchThis):
                 self._detect_os_version(user_agent)
                 or platform.release()
             )
-        model = (
-            cfg.model
-            if cfg.model is not None
-            else ""
-        )
+        model = cfg.model if cfg.model is not None else ""
         architecture = (
             cfg.architecture or self._detect_architecture(user_agent)
         )
@@ -505,15 +577,19 @@ class Connection(metaclass=CantTouchThis):
         return None
 
     def _detect_os_version(self, user_agent: str) -> str | None:
-        mac_match = self._MAC_OS_VERSION_RE.search(user_agent)
+        _MAC_OS_VERSION_RE = re.compile(r"Mac OS X\s+([0-9_]+)")
+        _WINDOWS_RE = re.compile(r"Windows\s+([0-9.]+)")
+        _LINUX_RE = re.compile(r"Linux\s+([0-9.]+)")
+
+        mac_match = _MAC_OS_VERSION_RE.search(user_agent)
         if mac_match:
             return mac_match.group(1).replace("_", ".")
 
-        win_match = self._WINDOWS_RE.search(user_agent)
+        win_match = _WINDOWS_RE.search(user_agent)
         if win_match:
             return win_match.group(1)
 
-        linux_match = self._LINUX_RE.search(user_agent)
+        linux_match = _LINUX_RE.search(user_agent)
         if linux_match:
             return linux_match.group(1)
 
@@ -531,10 +607,17 @@ class Connection(metaclass=CantTouchThis):
             user_agent = ""
         if accept_language:
             accept_language, _ = shared_utils.normalize_locale(accept_language)
+        is_google_chrome = False
+        if "google" in self.browser.config.browser_executable_path.lower():
+            is_google_chrome = True
         try:
             if user_agent and user_agent_metadata is None:
                 user_agent_metadata = (
-                    self._build_user_agent_metadata(user_agent, platform)
+                    self._build_user_agent_metadata(
+                        user_agent,
+                        platform,
+                        is_google_chrome=is_google_chrome,
+                    )
                 )
             await self.send(
                 cdp.network.set_user_agent_override(
