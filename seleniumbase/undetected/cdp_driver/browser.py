@@ -470,6 +470,8 @@ class Browser:
                 agent = await self.main_tab.evaluate("navigator.userAgent")
                 if agent and "Headless" in agent:
                     _cdp_user_agent = agent.replace("Headless", "")
+                else:
+                    _cdp_user_agent = agent
             await connection.set_user_agent(
                 user_agent=_cdp_user_agent,
                 accept_language=_accept_language,

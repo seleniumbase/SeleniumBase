@@ -6,10 +6,13 @@ import itertools
 import json
 import logging
 import os
+import platform
+import re
 import sys
 import types
 import warnings
 import websockets
+from dataclasses import dataclass
 from websockets.protocol import State
 from seleniumbase.fixtures import constants
 from seleniumbase.fixtures import shared_utils
@@ -127,6 +130,22 @@ class Transaction(asyncio.Future):
             f"success: {success}>"
         )
         return fmt
+
+
+@dataclass
+class UAMetadataConfig:
+    platform: str | None = None
+    platform_version: str | None = None
+    architecture: str | None = None
+    bitness: str | None = None
+    model: str | None = None
+    mobile: bool | None = None
+    wow64: bool | None = None
+    form_factors: list[str] | None = None
+    major_version: str | None = None
+    full_version: str | None = None
+    # Each tuple: (brand_name, major_version, full_version)
+    extra_brands: list[tuple[str, str, str]] | None = None
 
 
 class CantTouchThis(type):
@@ -357,22 +376,265 @@ class Connection(metaclass=CantTouchThis):
         """Sets the Timezone via set_timezone_override."""
         await self.send(cdp.emulation.set_timezone_override(timezone))
 
+    def _build_user_agent_metadata(
+        self,
+        user_agent: str,
+        platform_override: str | None = None,
+        config: UAMetadataConfig | None = None,
+        is_google_chrome: bool | None = None,
+    ):
+        _version_patterns = (
+            ("Google Chrome", r"Chrome/([^\s]+)"),
+            ("Chromium", r"Chromium/([^\s]+)"),
+        )
+        if not is_google_chrome:
+            _version_patterns = (
+                ("Chromium", r"Chromium/([^\s]+)"),
+                ("Microsoft Edge", r"Edg/([^\s]+)"),
+                ("Opera", r"Opera/([^\s]+)"),
+                ("Brave", r"Brave/([^\s]+)"),
+            )
+        cfg = config or UAMetadataConfig()
+        has_chromium_ua = "Chromium/" in user_agent
+        detected_brands: list[tuple[str, str, str]] = []
+        for brand_name, pattern in _version_patterns:
+            if brand_name == "Google Chrome" and has_chromium_ua:
+                continue
+            match = re.search(pattern, user_agent)
+            if match:
+                full_ver = cfg.full_version or match.group(1)
+                major_ver = (
+                    cfg.major_version
+                    or full_ver.split(".", 1)[0]
+                )
+                detected_brands.append((brand_name, major_ver, full_ver))
+        if cfg.extra_brands is not None:
+            brand_entries = list(cfg.extra_brands)
+            existing_names = {entry[0] for entry in brand_entries}
+            for entry in detected_brands:
+                if entry[0] not in existing_names:
+                    brand_entries.append(entry)
+                    existing_names.add(entry[0])
+        else:
+            ordered: list[tuple[str, str, str]] = []
+            primary_entry = (
+                next(
+                    (
+                        b
+                        for b in detected_brands
+                        if b[0] == "Google Chrome"
+                    ),
+                    None,
+                )
+                or next(
+                    (
+                        b
+                        for b in detected_brands
+                        if b[0] == "Chromium"
+                    ),
+                    None,
+                )
+                or next(
+                    (
+                        b
+                        for b in detected_brands
+                        if b[0] == "Microsoft Edge"
+                    ),
+                    None,
+                )
+            )
+            other_entries = [
+                b for b in detected_brands if b is not primary_entry
+            ]
+            has_chromium = any(
+                b[0] == "Chromium" for b in detected_brands
+            )
+            if primary_entry and not has_chromium:
+                ordered.append(
+                    (
+                        "Chromium",
+                        primary_entry[1],
+                        primary_entry[2],
+                    )
+                )
+            if primary_entry:
+                ver_str = primary_entry[1]
+                major_num = (
+                    int(ver_str) if ver_str.isdigit() else 0
+                )
+                grease_char = chr(ord("A") + (major_num % 26))
+                grease_name = f"Not.{grease_char}/Brand"
+                grease_major = str((major_num % 90) + 10)
+                ordered.append(
+                    (
+                        grease_name,
+                        grease_major,
+                        f"{grease_major}.0.0.0",
+                    )
+                )
+            ordered.extend(other_entries)
+            if primary_entry:
+                ordered.append(primary_entry)
+            brand_entries = []
+            seen_names: set[str] = set()
+            for entry in ordered:
+                if entry[0] not in seen_names:
+                    brand_entries.append(entry)
+                    seen_names.add(entry[0])
+        brands = [
+            cdp.emulation.UserAgentBrandVersion(brand=name, version=major)
+            for name, major, _ in brand_entries
+        ]
+        full_version_list = [
+            cdp.emulation.UserAgentBrandVersion(brand=name, version=full)
+            for name, _, full in brand_entries
+        ]
+        parsed_platform = self._detect_platform(user_agent)
+        ua_platform = platform_override or cfg.platform or parsed_platform
+        parsed_mobile = (
+            ("Mobile" in user_agent) if user_agent else False
+        )
+        is_mobile = (
+            cfg.mobile if cfg.mobile is not None else parsed_mobile
+        )
+        if cfg.platform_version:
+            platform_version = cfg.platform_version
+        elif ua_platform == "macOS":
+            mac_ver = platform.mac_ver()[0]
+            platform_version = mac_ver or platform.release()
+        else:
+            platform_version = (
+                self._detect_os_version(user_agent)
+                or platform.release()
+            )
+        model = cfg.model if cfg.model is not None else ""
+        architecture = (
+            cfg.architecture or self._detect_architecture(user_agent)
+        )
+        bitness = cfg.bitness or self._detect_bitness(user_agent)
+        wow64 = cfg.wow64 if cfg.wow64 is not None else False
+        form_factors = (
+            cfg.form_factors
+            if cfg.form_factors is not None
+            else (["Mobile"] if is_mobile else ["Desktop"])
+        )
+        ua_kwargs: dict[str, Any] = {
+            "brands": brands,
+            "full_version_list": full_version_list,
+            "platform": ua_platform,
+            "platform_version": platform_version,
+            "architecture": architecture,
+            "model": model,
+            "mobile": bool(is_mobile),
+            "bitness": bitness,
+            "wow64": bool(wow64),
+        }
+        sig = inspect.signature(cdp.emulation.UserAgentMetadata)
+        if "form_factors" in sig.parameters:
+            ua_kwargs["form_factors"] = form_factors
+        elif "formFactors" in sig.parameters:
+            ua_kwargs["formFactors"] = form_factors
+        metadata = cdp.emulation.UserAgentMetadata(**ua_kwargs)
+        if (
+            "form_factors" not in ua_kwargs
+            and "formFactors" not in ua_kwargs
+        ):
+            if hasattr(metadata, "form_factors"):
+                metadata.form_factors = form_factors
+            elif hasattr(metadata, "formFactors"):
+                metadata.formFactors = form_factors
+        return metadata
+
+    def _detect_architecture(self, user_agent: str) -> str:
+        machine = platform.machine().lower()
+        if (
+            "arm" in machine
+            or "aarch64" in machine
+            or "Macintosh" in user_agent
+        ):
+            return "arm"
+        if "x86" in machine or "amd64" in machine or "x86_64" in machine:
+            return "x86"
+        return machine
+
+    def _detect_bitness(self, user_agent: str) -> str:
+        if (
+            "WOW64" in user_agent
+            or "Win64" in user_agent
+            or "x86_64" in user_agent
+            or "arm64" in user_agent.lower()
+        ):
+            return "64"
+        return "64" if platform.architecture()[0] == "64bit" else "32"
+
+    def _detect_platform(self, user_agent: str) -> str | None:
+        if "Macintosh" in user_agent or "Mac OS" in user_agent:
+            return "macOS"
+        if "Windows" in user_agent:
+            return "Windows"
+        if "Linux" in user_agent:
+            return "Linux"
+        return None
+
+    def _detect_os_version(self, user_agent: str) -> str | None:
+        _MAC_OS_VERSION_RE = re.compile(r"Mac OS X\s+([0-9_]+)")
+        _WINDOWS_RE = re.compile(r"Windows\s+([0-9.]+)")
+        _LINUX_RE = re.compile(r"Linux\s+([0-9.]+)")
+
+        mac_match = _MAC_OS_VERSION_RE.search(user_agent)
+        if mac_match:
+            return mac_match.group(1).replace("_", ".")
+
+        win_match = _WINDOWS_RE.search(user_agent)
+        if win_match:
+            return win_match.group(1)
+
+        linux_match = _LINUX_RE.search(user_agent)
+        if linux_match:
+            return linux_match.group(1)
+
+        return None
+
     async def set_user_agent(
         self,
         user_agent: str | None = "",
         accept_language: str | None = None,
         platform: str | None = None,  # navigator.platform
+        user_agent_metadata: cdp.emulation.UserAgentMetadata | None = None,
     ):
-        """Sets the User Agent via set_user_agent_override."""
+        """Sets the User Agent and Client Hints metadata."""
         if not user_agent:
             user_agent = ""
         if accept_language:
             accept_language, _ = shared_utils.normalize_locale(accept_language)
-        await self.send(cdp.network.set_user_agent_override(
-            user_agent=user_agent,
-            accept_language=accept_language,
-            platform=platform,
-        ))
+        is_google_chrome = False
+        if "google" in self.browser.config.browser_executable_path.lower():
+            is_google_chrome = True
+        try:
+            if user_agent and user_agent_metadata is None:
+                user_agent_metadata = (
+                    self._build_user_agent_metadata(
+                        user_agent,
+                        platform,
+                        is_google_chrome=is_google_chrome,
+                    )
+                )
+            await self.send(
+                cdp.network.set_user_agent_override(
+                    user_agent=user_agent,
+                    accept_language=accept_language,
+                    platform=platform,
+                    user_agent_metadata=user_agent_metadata,
+                )
+            )
+        except Exception:
+            await self.send(
+                cdp.network.set_user_agent_override(
+                    user_agent=user_agent,
+                    accept_language=accept_language,
+                    platform=platform,
+                )
+            )
 
     async def set_geolocation(self, geolocation: tuple | None = None):
         """Sets the User Agent via set_geolocation_override."""
