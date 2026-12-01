@@ -26,7 +26,7 @@
 <a href="https://seleniumbase.io/help_docs/boilerplates/">♻️ Boilerplates</a> |
 <a href="https://seleniumbase.io/help_docs/locale_codes/">🗾 Locale Codes</a>
 <br />
-<a href="https://seleniumbase.io/help_docs/js_package_manager/">🟨 JS Manager</a> |
+<a href="https://seleniumbase.io/help_docs/js_package_manager/">❇️ JS Manager</a> |
 <a href="https://seleniumbase.io/examples/visual_testing/ReadMe/">🖼️ Visual Testing</a>
 <br />
 <a href="https://seleniumbase.io/help_docs/translations/">🌏 Translator</a> |
