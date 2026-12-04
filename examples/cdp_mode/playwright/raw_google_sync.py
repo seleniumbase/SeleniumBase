@@ -10,8 +10,8 @@ with sync_playwright() as p:
     page.goto("https://google.com/ncr")
     sb.click_if_visible('button:contains("Accept all")')
     page.type('[name="q"]', "SeleniumBase GitHub page")
-    sb.sleep(0.2)
-    sb.click('[value="Google Search"]')
+    sb.sleep(0.5)
+    sb.press_keys('[name="q"]', "\n")
     sb.sleep(4)  # The "AI Overview" sometimes loads
     print(page.title())
     sb.save_as_pdf("google_page.pdf", folder="./downloaded_files/")

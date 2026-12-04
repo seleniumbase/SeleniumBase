@@ -1,11 +1,12 @@
 """Context Manager Test. Runs with "python". (pytest not needed)"""
 from seleniumbase import SB
 
-with SB(uc=True, test=True) as sb:
+with SB(uc=True, test=True, use_chromium=True) as sb:
     sb.goto("https://google.com/ncr")
     sb.click_if_visible('button:contains("Accept all")')
-    sb.type('[name="q"]', "SeleniumBase on GitHub")
-    sb.click('[value="Google Search"]')
+    sb.press_keys('[name="q"]', "SeleniumBase on GitHub")
+    sb.sleep(0.5)
+    sb.press_keys('[name="q"]', "\n")
     sb.sleep(1)
     sb.highlight_if_visible(
         'a[href*="github.com/seleniumbase"]', timeout=3
