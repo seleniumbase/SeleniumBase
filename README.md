@@ -13,7 +13,7 @@
     </a>
     <br />
     <small><b>A library for browser automation and testing.</b></small><br />
-    <sub><span style="font-size: 90%;">(Includes modes for bypassing bot-detection)</span></sub>
+    <sub><span style="font-size: 90%;">(Includes stealth modes for bypassing bot-detection)</span></sub>
 </h1>
 
 <p align=center>
