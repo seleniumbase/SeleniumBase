@@ -12,8 +12,8 @@
     <img alt="SeleniumBase" src="https://seleniumbase.github.io/other/sb_winged_emblem_t.png" width="460">
     </a>
     <br />
-    <small>A library for browser automation and testing.</small><br />
-    <sub>(Includes modes for bypassing bot-detection)</sub>
+    <small><b>A library for browser automation and testing.</b></small><br />
+    <sub><span style="font-size: 90%;">(Includes modes for bypassing bot-detection)</span></sub>
 </h1>
 
 <p align=center>
