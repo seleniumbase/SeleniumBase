@@ -6,5 +6,5 @@ sb.goto("https://hn.algolia.com/?query=seleniumbase")
 elements = sb.find_elements("div.Story_title > a")
 for element in elements:
     print("--> " + element.text)
-sb.save_as_pdf("sb_news.pdf", folder="./downloaded_files/")
+sb.save_as_pdf("./downloaded_files/sb_news.pdf")
 print("*** PDF saved to: ./downloaded_files/sb_news.pdf")
