@@ -35,17 +35,17 @@ COMMANDS:
       inject-objects   [SB_FILE.py] [OPTIONS]
       objectify        [SB_FILE.py] [OPTIONS]
       revert-objects   [SB_FILE.py] [OPTIONS]
-      encrypt / obfuscate
-      decrypt / unobfuscate
+      encrypt          (obfuscate a password)
+      decrypt          (unobfuscate a password)
       proxy            (Start a basic proxy server)
       download server  (Get Selenium Grid JAR file)
       grid-hub         [start|stop] [OPTIONS]
       grid-node        [start|stop] --hub=[HOST/IP]
- * (EXAMPLE: "sbase get chromedriver") *
+ * (EXAMPLE: "sbase recorder --cdp") *
 
     Type "sbase help [COMMAND]" for specific command info.
     For info on all commands, type: "seleniumbase --help".
-    Use "pytest" for running tests.
+    Use "pytest" or "python" for running tests or scripts.
 ```
 
 <h3><code>get</code> / <code>install</code></h3>

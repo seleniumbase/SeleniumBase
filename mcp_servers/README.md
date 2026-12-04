@@ -1,8 +1,16 @@
-<!-- SeleniumBase Docs -->
-
 # `seleniumbase-mcp`
 
-### The [SeleniumBase](https://github.com/seleniumbase/SeleniumBase) MCP server provides stealthy browser automation over the [Model Context Protocol](https://modelcontextprotocol.io) for MCP clients.
+## The [SeleniumBase](https://github.com/seleniumbase/SeleniumBase) MCP server provides stealthy browser automation over the [Model Context Protocol](https://modelcontextprotocol.io) for MCP clients.
+
+## Quick Start
+
+Launch the MCP server:
+> `uvx --from "seleniumbase[mcp]" seleniumbase-mcp`
+
+Launch the MCP Inspector:
+> `npx @modelcontextprotocol/inspector uvx --from "seleniumbase[mcp]" seleniumbase-mcp`
+
+## More Info
 
 This server (located in `server.py`) uses SeleniumBase's [Pure CDP Mode](https://github.com/seleniumbase/SeleniumBase/blob/master/help_docs/cdp_mode_methods.md) (`seleniumbase.sb_cdp.Chrome`), where the browser is driven entirely over the Chrome DevTools Protocol, and there is no WebDriver in the loop at all, which makes it SeleniumBase's stealthiest mode. CAPTCHA-solving is available through `solve_captcha()`.
 
@@ -20,7 +28,7 @@ There are two ways to get the `seleniumbase-mcp` command:
 pip install "seleniumbase[mcp]"
 ```
 
-This installs `seleniumbase` from PyPI along with the `mcp[cli]` extra, and registers a `seleniumbase-mcp` console-script command. Your MCP client config can be as simple as `{"command": "seleniumbase-mcp"}` (see Step 3's Option A).
+This installs `seleniumbase` from PyPI along with the `mcp[cli]` extra, and registers a `seleniumbase-mcp` console-script command. Your MCP client config can be as simple as `{"command": "seleniumbase-mcp"}` (see Step 4's Option A).
 
 **If you're working from a `git clone` of this repo (instead of a PyPI install):**
 
@@ -33,7 +41,7 @@ cd mcp_servers
 uv sync
 ```
 
-`uv sync` reads `pyproject.toml`, creates a `.venv/` in this folder, and installs `mcp[cli]` plus `seleniumbase`, which is resolved from the local SeleniumBase checkout one directory up (in editable mode, via `[tool.uv.sources]` in `pyproject.toml`), not from PyPI. It also installs this project itself, which registers a `seleniumbase-mcp` console-script command via `[project.scripts]`, pointing at `server.py`'s `main()` function (`mcp.run(transport="stdio")`). That's what lets `uv run seleniumbase-mcp` work as the MCP client command in steps 3 and 4 below.
+`uv sync` reads `pyproject.toml`, creates a `.venv/` in this folder, and installs `mcp[cli]` plus `seleniumbase`, which is resolved from the local SeleniumBase checkout one directory up (in editable mode, via `[tool.uv.sources]` in `pyproject.toml`), not from PyPI. It also installs this project itself, which registers a `seleniumbase-mcp` console-script command via `[project.scripts]`, pointing at `server.py`'s `main()` function (`mcp.run(transport="stdio")`). That's what lets `uv run seleniumbase-mcp` work as the MCP client command in steps 4 and 5 below.
 
 Pure CDP Mode doesn't use WebDriver, so no `chromedriver` download is needed... just a working Chrome/Chromium install.
 
@@ -55,11 +63,58 @@ uv run mcp dev server.py
 
 That opens the MCP Inspector, where you can test commands ("Tools"). Use Ctrl+C to exit the MCP Inspector from the terminal. The next step is wiring it into a client harness.
 
-## 3. Connect it to Claude Desktop
+## 3. Launching with `uvx`
+
+You can run the MCP server directly in an isolated ephemeral environment without installing anything globally:
+
+```bash
+uvx seleniumbase
+```
+
+When launched via `uvx` (or `uv run`), the `seleniumbase` console script automatically detects the `uv` environment (`"UV" in os.environ`), installs `mcp` on the fly if it isn't already present in the ephemeral environment, and starts the stdio MCP server (`mcp_servers/server.py`).
+
+If you want to include the `[mcp]` extra explicitly up front (recommended for offline or pre-cached environments):
+
+```bash
+uvx --from "seleniumbase[mcp]" seleniumbase-mcp
+```
+
+*(You can also run `uvx --from "seleniumbase[mcp]" seleniumbase` to invoke the seleniumbase entry point with the [mcp] extra pre-installed.)*
+
+**Testing with the MCP Inspector via `uvx`:**
+
+```bash
+npx @modelcontextprotocol/inspector uvx --from "seleniumbase[mcp]" seleniumbase-mcp
+```
+
+**Working from a local `git clone` (from the repo root):**
+
+```bash
+uvx --from ".[mcp]" seleniumbase
+```
+
+*(Pass `--reinstall-package seleniumbase` or run `uv cache clean seleniumbase` if you've made local code changes and want to ensure `uvx` doesn't reuse a cached wheel.)*
+
+**Using `uvx` in an MCP client config (e.g., `claude_desktop_config.json` or `.mcp.json`):**
+
+```json
+{
+  "mcpServers": {
+    "seleniumbase-mcp": {
+      "command": "uvx",
+      "args": ["--from", "seleniumbase[mcp]", "seleniumbase-mcp"]
+    }
+  }
+}
+```
+
+## 4. Connect it to Claude Desktop
 
 Claude Desktop doesn't run from a "project" directory the way Claude Code does, so a bare `uv run seleniumbase-mcp` isn't guaranteed to find this folder. There are two ways to create a stable configuration:
 
 **Option A — global install (recommended, zero paths anywhere):**
+
+If you already installed `seleniumbase[mcp]` globally via `pip` in Step 1, `seleniumbase-mcp` is already on your `PATH` and you can skip the `uv tool install` step below. Otherwise, from inside `mcp_servers/`:
 
 ```bash
 uv tool install .    # from inside this folder, installs the command globally
@@ -75,7 +130,7 @@ This puts `seleniumbase-mcp` on your `PATH` permanently (run `uv tool ensurepath
 }
 ```
 
-Note that this bakes in the location of the SeleniumBase checkout at install time (since `seleniumbase` resolves to `../` via the editable path source). If you move or delete this clone, re-run `uv tool install .` from its new location.
+Note that `uv tool install .` bakes in the location of the SeleniumBase checkout at install time (since `seleniumbase` resolves to `../` via the editable path source). If you move or delete this clone, re-run `uv tool install .` from its new location.
 
 **Option B — point `uv` at this folder directly (one absolute path, but no venv/interpreter path to track down, and no separate install step):**
 
@@ -97,32 +152,32 @@ The location of `claude_desktop_config.json` depends on your system:
 
 Restart Claude Desktop. You should see a 🔨 tools icon indicating the server connected, with the following MCP tools available through the interface:
 
-* `start_browser`
-* `close_browser`
-* `open_url`
-* `manage_history`
-* `get_page_info`
-* `find_elements`
-* `get_content`
-* `get_attributes`
-* `check_if_condition`
-* `click_element`
-* `hover_action`
-* `type_text`
-* `select_option`
-* `focus_element`
-* `wait_for_condition`
-* `assert_condition`
-* `manage_cookies`
-* `manage_storage`
-* `scroll_page`
-* `manage_window`
-* `manage_tabs`
-* `solve_captcha`
-* `save_page`
-* `run_javascript`
+- `start_browser`
+- `close_browser`
+- `open_url`
+- `manage_history`
+- `get_page_info`
+- `find_elements`
+- `get_content`
+- `get_attributes`
+- `check_if_condition`
+- `click_element`
+- `hover_action`
+- `type_text`
+- `select_option`
+- `focus_element`
+- `wait_for_condition`
+- `assert_condition`
+- `manage_cookies`
+- `manage_storage`
+- `scroll_page`
+- `manage_window`
+- `manage_tabs`
+- `solve_captcha`
+- `save_page`
+- `run_javascript`
 
-## 4. Connect it to Claude Code
+## 5. Connect it to Claude Code
 
 This folder's `.mcp.json` is checked in and ready to use as-is.
 No path editing is required because `seleniumbase-mcp` resolves this project from `pyproject.toml` in the current directory:
@@ -166,19 +221,19 @@ Most tools accept a `selector` argument. Behavior varies slightly by tool, so ch
 
 Tools here are grouped around a shared `selector` convention. Several near-identical one-off tools (e.g. separate click/hover/drag/wait/cookie/storage variants) have been consolidated into a single tool with a `mode`/`action`/`state`/`check` parameter, so there are fewer near-neighbor tools to disambiguate between while keeping every underlying capability available. Tool names also follow a verb+object convention (`click_element`, `focus_element`, `scroll_page`, `save_page`, `open_url`) rather than bare verbs, so a tool's name signals what it acts on without needing to read its description.
 
-| Group             | Tool(s)                                                                                                                                            |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------  |
-| Session           | `start_browser(url, headless, use_chromium, browser_executable_path, incognito, guest, ad_block, proxy)`, `close_browser`                          |
-| Navigation        | `open_url`, `manage_history(action: back/forward/reload/list)`, `get_page_info` (running status, url, title, origin, user agent in one call)       |
+| Group | Tool(s) |
+| ----- | ----- |
+| Session | `start_browser(url, headless, use_chromium, browser_executable_path, incognito, guest, ad_block, proxy)`, `close_browser` |
+| Navigation | `open_url`, `manage_history(action: back/forward/reload/list)`, `get_page_info` (running status, url, title, origin, user agent in one call) |
 | Finding & reading | `find_elements(selector, timeout, include_html)`, `get_content(selector, output_format: text/html/urls, timeout)`, `get_attributes(selector, attribute, timeout)`, `check_if_condition(check: present/visible, text)` |
-| Interacting       | `click_element(selector, nth, all_matches, only_if_visible, parent_selector, timeout, scroll)`, `hover_action(selector1, selector2, action: hover/hover_and_click/drag_and_drop)`, `type_text(mode: fill_input/append/fast_type/set_value/clear_only)`, `select_option(by: text/value/index)`, `focus_element(action: scroll_to_element/focus/highlight, timeout)` |
-| Waiting           | `wait_for_condition(state: present/visible/not_visible/absent/seconds_passed, text)`                                                               |
-| Assertions        | `assert_condition(check: element_present/element_visible/text_visible/title/url/url_contains)`                                                     |
-| Cookies & storage | `manage_cookies(action: get_all/clear/save/load)`, `manage_storage(storage: local/session, action: get/set)`                                       |
-| Scrolling         | `scroll_page(direction: up/down/top/bottom, amount)`                                                                                                |
-| Windows & tabs    | `manage_window(action: get_rect/set_rect/maximize/minimize)`, `manage_tabs(action: list_tabs/open_new_tab/switch_to_tab/switch_to_newest_tab/close_active_tab)`                   |
-| CAPTCHA           | `solve_captcha`                                                                                                                                    |
-| Output & misc     | `save_page(format: screenshot/html/pdf)`, `run_javascript`                                                                                          |
+| Interacting | `click_element(selector, nth, all_matches, only_if_visible, parent_selector, timeout, scroll)`, `hover_action(selector1, selector2, action: hover/hover_and_click/drag_and_drop)`, `type_text(mode: fill_input/append/fast_type/set_value/clear_only)`, `select_option(by: text/value/index)`, `focus_element(action: scroll_to_element/focus/highlight, timeout)` |
+| Waiting | `wait_for_condition(state: present/visible/not_visible/absent/seconds_passed, text)` |
+| Assertions | `assert_condition(check: element_present/element_visible/text_visible/title/url/url_contains)` |
+| Cookies & storage | `manage_cookies(action: get_all/clear/save/load)`, `manage_storage(storage: local/session, action: get/set)` |
+| Scrolling | `scroll_page(direction: up/down/top/bottom, amount)` |
+| Windows & tabs | `manage_window(action: get_rect/set_rect/maximize/minimize)`, `manage_tabs(action: list_tabs/open_new_tab/switch_to_tab/switch_to_newest_tab/close_active_tab)` |
+| CAPTCHA | `solve_captcha` |
+| Output & misc | `save_page(format: screenshot/html/pdf)`, `run_javascript` |
 
 ## Design notes / things to adapt for your use case
 

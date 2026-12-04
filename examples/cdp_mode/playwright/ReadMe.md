@@ -6,7 +6,7 @@
 
 --------
 
-<!-- YouTube View --><a href="https://www.youtube.com/watch?v=PnFD_gSmGUc"><img src="https://github.com/user-attachments/assets/4c9a12e3-0ae0-446b-b38f-2178827c8377" title="Stealthy Playwright Mode on YouTube" width="360" /></a>
+<!-- YouTube View --><a href="https://www.youtube.com/watch?v=PnFD_gSmGUc"><img src="https://seleniumbase.github.io/other/stealthy_pw_mode_yt.png" title="Stealthy Playwright Mode on YouTube" width="360" /></a>
 <p>(<b><a href="https://www.youtube.com/watch?v=PnFD_gSmGUc">See Stealthy Playwright Mode on YouTube! ▶️</a></b>)</p>
 
 --------
