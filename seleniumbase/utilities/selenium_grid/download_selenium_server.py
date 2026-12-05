@@ -2,25 +2,37 @@
 import os
 import shutil
 import sys
-from urllib.request import urlopen
+from urllib.error import HTTPError
+from urllib.parse import urljoin, urlsplit
+from urllib.request import HTTPRedirectHandler, build_opener
 
 SELENIUM_JAR = (
-    "http://selenium-release.storage.googleapis.com"
+    "https://selenium-release.storage.googleapis.com"
     "/3.141/selenium-server-standalone-3.141.59.jar"
 )
 JAR_FILE = "selenium-server-standalone-3.141.59.jar"
 RENAMED_JAR_FILE = "selenium-server-standalone.jar"
-
-dir_path = os.path.dirname(os.path.realpath(__file__))
-FULL_EXPECTED_PATH = dir_path + "/" + RENAMED_JAR_FILE
+DIR_PATH = os.path.dirname(os.path.realpath(__file__))
+FULL_EXPECTED_PATH = DIR_PATH + "/" + RENAMED_JAR_FILE
 FULL_DOWNLOAD_PATH = os.getcwd() + "/" + RENAMED_JAR_FILE
+
+
+class HTTPSRedirectHandler(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        newurl = urljoin(req.full_url, newurl)
+        if urlsplit(newurl).scheme.lower() != "https":
+            message = "Only HTTPS redirects are allowed."
+            raise HTTPError(
+                req.full_url, code, message, headers, fp
+            )
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 def download_selenium_server():
     """Downloads the Selenium Server JAR file."""
     try:
         local_file = open(JAR_FILE, mode="wb")
-        remote_file = urlopen(SELENIUM_JAR)
+        remote_file = build_opener(HTTPSRedirectHandler).open(SELENIUM_JAR)
         print("Downloading the Selenium Server JAR file...\n")
         local_file.write(remote_file.read())
         local_file.close()
