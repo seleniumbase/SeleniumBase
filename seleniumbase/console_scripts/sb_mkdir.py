@@ -165,7 +165,7 @@ def main():
 
     data = []
     data.append("[flake8]")
-    data.append("exclude=recordings,temp")
+    data.append("exclude=build,.git,recordings,temp,venv,.venv,__pycache__")
     data.append("ignore=W503")
     data.append("")
     data.append("[nosetests]")

@@ -43,7 +43,8 @@ if sys.argv[-1] == "publish":
         print("\n*** Checking code health with flake8:\n")
         os.system("python -m pip install 'flake8==7.5.0'")
         flake8_status = os.system(
-            "flake8 --exclude=recordings,temp,venv,.venv"
+            "flake8 --exclude="
+            "build,.git,recordings,temp,venv,.venv,__pycache__"
         )
         if flake8_status != 0:
             print("\nERROR! Fix flake8 issues before publishing to PyPI!\n")
