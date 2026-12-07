@@ -311,14 +311,16 @@ def extend_driver(
     driver.switch_to_frame = DM.switch_to_frame
     driver.reset_window_size = DM.reset_window_size
     driver.stop = driver.quit
-    if recorder_ext:
+    # This might not be needed anymore due to extension updates.
+    # If the extension loads correctly, this causes duplication.
+    '''if recorder_ext:
         from seleniumbase.js_code.recorder_js import recorder_js
         recorder_code = (
             """window.onload = function() { %s };""" % recorder_js
         )
         driver.execute_cdp_cmd(
             "Page.addScriptToEvaluateOnNewDocument", {"source": recorder_code}
-        )
+        )'''
     completed_loads = []
     for ext_dir in sb_config._ext_dirs:
         if ext_dir not in completed_loads:
