@@ -175,10 +175,10 @@ setup(
         'websockets~=16.1.1;python_version=="3.10"',
         'websockets>=17.4;python_version>="3.11"',
         'filelock==4.1.0;python_version=="3.10"',
-        'filelock>=4.3.2;python_version>="3.11"',
+        'filelock>=4.3.3;python_version>="3.11"',
         'fasteners>=0.20',
         'mycdp>=1.4.2',
-        'pynose>=1.5.5',
+        'pynose>=1.5.6',
         'typing-extensions>=4.16.0',
         'sbvirtualdisplay>=1.4.0',
         'MarkupSafe>=3.0.4',
@@ -193,7 +193,7 @@ setup(
         'pyreadline3>=3.5.4;platform_system=="Windows"',
         'tabcompleter>=1.4.1',
         'pdbp>=1.9.0',
-        'idna>=3.20',
+        'idna>=3.21',
         'charset-normalizer>=3.5.3,<4',
         'urllib3>=2.8.0,<3',
         'requests~=2.34.2',
@@ -223,7 +223,7 @@ setup(
         'parameterized==0.9.0',
         'behave==1.2.6',  # Newer ones had issues
         'soupsieve~=2.10.0;python_version<"3.11.5"',
-        'soupsieve~=4.1.3;python_version>="3.11.5"',
+        'soupsieve~=4.1.4;python_version>="3.11.5"',
         'beautifulsoup4~=4.15.0',
         'python-xlib==0.33;platform_system=="Linux"',
         'PyAutoGUI>=0.9.54;platform_system=="Linux"',
@@ -244,7 +244,7 @@ setup(
         # Usage: coverage run -m pytest; coverage html; coverage report
         "coverage": [
             'coverage>=7.16.2;python_version=="3.10"',
-            'coverage>=7.17.5;python_version>="3.11"',
+            'coverage>=7.18.0;python_version>="3.11"',
             'pytest-cov>=7.1.0',
         ],
         # pip install -e .[flake8]
@@ -273,7 +273,7 @@ setup(
         # (An optional library for parsing PDF files.)
         "pdfminer": [
             'pdfminer.six==20260107',
-            'cryptography~=50.0.2',
+            'cryptography~=51.0.1',
             'cffi~=2.1.1',
             'pycparser==3.11;python_version=="3.10"',
             'pycparser~=3.12;python_version>="3.11"',
@@ -299,7 +299,7 @@ setup(
         # pip install -e .[playwright]
         # (For the Playwright integration.)
         "playwright": [
-            'playwright>=1.65.2',
+            'playwright>=1.65.3',
             'greenlet>=3.5.6',
         ],
         # pip install -e .[pyautogui]
@@ -310,7 +310,7 @@ setup(
         # pip install -e .[uv]
         # (For the MCP integration and more.)
         "uv": [
-            "uv>=0.13.10"
+            "uv>=0.13.13"
         ],
     },
     packages=[
