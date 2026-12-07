@@ -4262,7 +4262,17 @@ class BaseCase(unittest.TestCase):
                 " for examples!)"
                 % (browserstack_ref, sauce_labs_ref)
             )
-        shortcuts = ["dark", "guest", "locale", "mobile", "pls", "uc"]
+        shortcuts = [
+            "dark",
+            "guest",
+            "locale",
+            "mobile",
+            "pls",
+            "uc",
+            "use_chromium",
+            "cft",
+            "chs",
+        ]
         if kwargs:
             for key in kwargs.keys():
                 if key not in shortcuts:
@@ -4370,7 +4380,14 @@ class BaseCase(unittest.TestCase):
             extension_dir = self.extension_dir
         if disable_features is None:
             disable_features = self.disable_features
-        if binary_location is None:
+        sb_config.settings.NEW_DRIVER_DIR = None
+        if "use_chromium" in kwargs and kwargs["use_chromium"]:
+            binary_location = "_chromium_"
+        elif "cft" in kwargs and kwargs["cft"]:
+            binary_location = "cft"
+        elif "chs" in kwargs and kwargs["chs"]:
+            binary_location = "chs"
+        elif binary_location is None:
             binary_location = self.binary_location
         if driver_version is None:
             driver_version = self.driver_version
