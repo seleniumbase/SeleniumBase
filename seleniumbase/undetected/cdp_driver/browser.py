@@ -606,9 +606,16 @@ class Browser:
                 await self.set_auth(proxy_user, proxy_pass, self.tabs[0])
                 time.sleep(0.25)
         await connection.sleep(0.15)
-        frame_id, loader_id, *_ = await connection.send(
-            cdp.page.navigate(url)
-        )
+        try:
+            frame_id, loader_id, *_ = await connection.send(
+                cdp.page.navigate(url)
+            )
+        except Exception:
+            await connection.sleep(0.05)
+            await self.wait(0.05)
+            frame_id, loader_id, *_ = await connection.send(
+                cdp.page.navigate(url)
+            )
         major_browser_version = None
         try:
             major_browser_version = (
