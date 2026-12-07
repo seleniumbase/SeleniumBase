@@ -887,6 +887,37 @@ def show_detailed_help():
 def main():
     command = None
     command_args = None
+    if "UV" in os.environ:
+        try:
+            from mcp_servers.server import main as mcp_main
+        except Exception:
+            import subprocess
+
+            uv_bin = os.environ["UV"]
+            print("`mcp` wasn't found. Installing now...")
+            try:
+                subprocess.run(
+                    [
+                        uv_bin,
+                        "pip",
+                        "install",
+                        "--python",
+                        sys.executable,
+                        "mcp",
+                    ],
+                    stdout=subprocess.DEVNULL,
+                    stderr=sys.stderr,
+                    check=True,
+                )
+            except Exception as exc:
+                print(
+                    f"Failed to install 'mcp' via uv: {exc}",
+                    file=sys.stderr,
+                )
+                return
+            from mcp_servers.server import main as mcp_main
+        mcp_main()
+        return
     num_args = len(sys.argv)
     if num_args == 1:
         show_basic_usage()
