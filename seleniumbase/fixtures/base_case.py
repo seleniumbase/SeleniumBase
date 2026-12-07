@@ -17292,7 +17292,13 @@ class BaseCase(unittest.TestCase):
             return None
 
     def _get_num_handles(self):
-        return len(self.driver.window_handles)
+        try:
+            return len(self.driver.window_handles)
+        except Exception:
+            if self.__is_cdp_swap_needed():
+                return len(self.cdp.get_tabs())
+            else:
+                raise
 
     def _get_rec_shift_esc_script(self):
         return (
