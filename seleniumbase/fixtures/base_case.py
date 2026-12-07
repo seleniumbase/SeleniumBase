@@ -5792,6 +5792,21 @@ class BaseCase(unittest.TestCase):
             ):
                 srt_actions[n - 1][0] = "_skip"
         for n in range(len(srt_actions)):
+            if (
+                srt_actions[n][0] == "f_url"
+                and n > 0
+                and srt_actions[n - 1][1]
+                and "a[href=" in srt_actions[n - 1][1]
+                and srt_actions[n][2]
+            ):
+                with suppress(Exception):
+                    truncated_url = srt_actions[n][2].split("://")[-1]
+                    truncated_url = truncated_url.replace("www.", "")
+                    if truncated_url.endswith("/"):
+                        truncated_url = truncated_url[:-1]
+                    if truncated_url in srt_actions[n - 1][1]:
+                        srt_actions[n][0] = "_skip"
+        for n in range(len(srt_actions)):
             if srt_actions[n][0] == "canva":
                 srt_actions[n][1][1] = math.ceil(float(srt_actions[n][1][1]))
                 srt_actions[n][1][2] = math.ceil(float(srt_actions[n][1][2]))
