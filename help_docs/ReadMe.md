@@ -2,7 +2,7 @@
 
 <p align="center"><a href="https://github.com/seleniumbase/SeleniumBase/"><img src="https://seleniumbase.github.io/cdn/img/sb_word_cloud.png" alt="SeleniumBase" title="SeleniumBase" width="340" /></a></p>
 
-<h2><a href="https://github.com/seleniumbase/SeleniumBase/"><img src="https://seleniumbase.github.io/img/logo6.png" title="SeleniumBase" width="32"></a> Help Docs</h2>
+<h2><a href="https://github.com/seleniumbase/SeleniumBase/"><img src="https://seleniumbase.github.io/cdn/img/logo9.png" title="SeleniumBase" width="32"></a> Help Docs</h2>
 
 <p align="left">
 <a href="https://seleniumbase.io/#python_installation">🚀 Start</a> |
@@ -13,9 +13,6 @@
 <br />
 <a href="https://seleniumbase.io/examples/ReadMe/">📚 Examples</a> |
 <a href="https://seleniumbase.io/help_docs/mobile_testing/">📱 Emulator</a>
-<br />
-<a href="https://seleniumbase.io/seleniumbase/console_scripts/ReadMe/">💻 Console Scripts</a> |
-<a href="https://seleniumbase.io/seleniumbase/utilities/selenium_grid/ReadMe/">🌐 Grid</a>
 <br />
 <a href="https://seleniumbase.io/help_docs/method_summary/">📗 Methods / APIs</a> |
 <a href="https://seleniumbase.io/examples/tour_examples/ReadMe/">🚎 Tours</a>
@@ -43,6 +40,8 @@
 <a href="https://seleniumbase.io/help_docs/commander/">🎖️ GUI</a> |
 <a href="https://seleniumbase.io/help_docs/uc_mode/">👤 UC Mode</a>
 <br / >
+<a href="https://seleniumbase.io/seleniumbase/console_scripts/ReadMe/">💻 Console Scripts</a>
+<br />
 <a href="https://seleniumbase.io/help_docs/cdp_mode_methods/">📘 Stealth API</a>
 <br />
 <a href="https://seleniumbase.io/examples/cdp_mode/ReadMe/">🐙 CDP Mode</a>
@@ -81,7 +80,6 @@
 <div><a href="https://seleniumbase.io/help_docs/handling_iframes/"><b>Handling iframes</b></a></div>
 <div><a href="https://seleniumbase.io/help_docs/uc_mode/"><b>Undetected Mode (UC Mode)</b></a></div>
 <div><a href="https://seleniumbase.io/help_docs/mysql_installation/"><b>MySQL Installation Overview</b></a></div>
-<div><a href="https://seleniumbase.io/seleniumbase/utilities/selenium_grid/ReadMe/"><b>Using the Selenium Grid</b></a></div>
 <div><a href="https://seleniumbase.io/help_docs/desired_capabilities/"><b>Browser Desired Capabilities</b></a></div>
 <div><a href="https://seleniumbase.io/help_docs/using_safari_driver/"><b>Safari Driver Detailed Info</b></a></div>
 <div><a href="https://seleniumbase.io/help_docs/hidden_files_info/"><b>Seeing Hidden Files on macOS</b></a></div>
@@ -150,7 +148,6 @@
 <div><a href="https://seleniumbase.dev/examples/chart_maker/"><b>Chart Maker</b></a></div>
 <div><a href="https://seleniumbase.dev/help_docs/mysql_installation"><b>Handling iframes</b></a></div>
 <div><a href="https://seleniumbase.dev/help_docs/handling_iframes"><b>MySQL Installation Overview</b></a></div>
-<div><a href="https://seleniumbase.dev/seleniumbase/utilities/selenium_grid/"><b>Using the Selenium Grid</b></a></div>
 <div><a href="https://seleniumbase.dev/help_docs/desired_capabilities"><b>Browser Desired Capabilities</b></a></div>
 <div><a href="https://seleniumbase.dev/help_docs/using_safari_driver"><b>Safari Driver Detailed Info</b></a></div>
 <div><a href="https://seleniumbase.dev/help_docs/hidden_files_info"><b>Seeing Hidden Files on macOS</b></a></div>

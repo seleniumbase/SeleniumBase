@@ -198,7 +198,7 @@ pytest tests/ --xvfb                     # Linux virtual display when a headed b
 - No `--pdb`, `--trace`, or `--show-report` in CI.
 - Cache/allow downloads of browsers and drivers on first run. Offline runs work only if drivers were previously downloaded.
 - Ready-made CI examples live in `integrations/` (GitHub Actions, Jenkins, Azure, Google Cloud). `sbase mkdir DIR --gha` adds a GitHub Actions workflow.
-- Scale out with Selenium Grid: `--server=HOST --port=PORT` (see `seleniumbase/utilities/selenium_grid/`).
+- Scale out with Selenium Grid: `--server=HOST --port=PORT`.
 
 ## 10. Scaffold a new test project
 
