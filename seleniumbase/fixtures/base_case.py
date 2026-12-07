@@ -16540,13 +16540,17 @@ class BaseCase(unittest.TestCase):
     def __delay_driver_quit(self):
         delay_driver_quit = False
         if (
-            getattr(self, "_using_sb_fixture", None)
+            (
+                getattr(self, "_using_sb_fixture", None)
+                or getattr(self, "is_nosetest", None)
+            )
             and "--pdb" in sys.argv
             and self.__has_exception()
             and len(self._drivers_list) == 1
             and self.driver == self._default_driver
         ):
             # Special case: Using sb fixture, --pdb, and has error.
+            # Or if using pynose / nosetests, --pdb, and has error.
             # Keep the driver open for debugging and quit it later.
             delay_driver_quit = True
         return delay_driver_quit
