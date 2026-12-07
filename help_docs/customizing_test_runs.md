@@ -561,20 +561,26 @@ pytest --settings-file=custom_settings.py
 
 <h3><img src="https://seleniumbase.github.io/img/green_logo.png" title="SeleniumBase" width="32" /> Running tests on a remote Selenium Grid:</h3>
 
-🌐 SeleniumBase lets you run tests on remote Selenium Grids such as [BrowserStack](https://www.browserstack.com/automate#)'s Selenium Grid, [Sauce Labs](https://saucelabs.com/products/platform-configurator)'s Selenium Grid, other Grids, and even your own Grid:
+🌐 SeleniumBase lets you run tests on remote Selenium Grids such as [BrowserStack](https://www.browserstack.com/automate#)'s Selenium Grid, [Sauce Labs](https://saucelabs.com/products/platform-configurator)'s Selenium Grid, [Testing Bot](https://testingbot.com/support/web-automate/selenium/python/seleniumbase#run)'s Selenium Grid, other Grids, and even your own Grid:
 
 🌐 For setting browser desired capabilities while running Selenium remotely, see the ReadMe located here: https://github.com/seleniumbase/SeleniumBase/tree/master/examples/capabilities
 
 Here's how to connect to a BrowserStack Selenium Grid server for running tests:
 
 ```zsh
-pytest test_demo_site.py --server=USERNAME:KEY@hub.browserstack.com --port=80
+pytest test_demo_site.py --server=USERNAME:KEY@hub.browserstack.com --port=443 --protocol=https
 ```
 
 Here's how to connect to a Sauce Labs Selenium Grid server for running tests:
 
 ```zsh
 pytest test_demo_site.py --server=USERNAME:KEY@ondemand.us-east-1.saucelabs.com --port=443 --protocol=https
+```
+
+Here's how to connect to a Testing Bot Selenium Grid server for running tests:
+
+```zsh
+pytest test_demo_site.py --server=KEY:SECRET@hub.testingbot.com --port=443 --protocol=https
 ```
 
 🌐 Or you can create your own Selenium Grid for test distribution.

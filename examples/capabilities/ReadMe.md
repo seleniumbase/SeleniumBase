@@ -7,14 +7,18 @@ You can specify browser capabilities when running SeleniumBase tests on a remote
 Sample run commands may look like this when run from the [SeleniumBase/examples/](https://github.com/seleniumbase/SeleniumBase/tree/master/examples) folder: (The browser is now specified in the capabilities file.)
 
 ```zsh
-pytest test_demo_site.py --browser=remote --server=USERNAME:KEY@hub.browserstack.com --port=80 --cap_file=capabilities/sample_cap_file_BS.py
+pytest test_demo_site.py --browser=remote --server=USERNAME:KEY@hub.browserstack.com --port=443 --protocol=https --cap_file=capabilities/sample_cap_file_BS.py
 ```
 
 ```zsh
 pytest test_demo_site.py --browser=remote --server=USERNAME:KEY@ondemand.us-east-1.saucelabs.com --port=443 --protocol=https --cap_file=capabilities/sample_cap_file_SL.py
 ```
 
-(Parameters: ``--browser=remote``, ``--server=SERVER``, ``--port=PORT``, ``--protocol=PROTOCOL``, and ``--cap_file=CAP_FILE.py``)
+```zsh
+pytest test_demo_site.py --server=KEY:SECRET@hub.testingbot.com --port=443 --protocol=https --cap_file=capabilities/sample_cap_file_TB.py
+```
+
+(Parameters: `--browser=remote`, `--server=SERVER`, `--port=PORT`, `--protocol=PROTOCOL`, and `--cap_file=CAP_FILE.py`)
 
 Here's an example desired capabilities file for BrowserStack using the newer SDK format in a `.yml` / `.yaml` file:
 
@@ -57,7 +61,20 @@ capabilities = {
 }
 ```
 
-(Note that the browser is now being specified in the capabilities file, rather than with ``--BROWSER`` when using a **remote** Selenium Grid. If using a **local** Selenium Grid, specify the browser, eg: ``--firefox``.)
+Here's an example desired capabilities file for Testing Bot:
+
+```python
+capabilities = {
+    "browserName": "chrome",
+    "browserVersion": "latest",
+    "platformName": "WIN11",
+    "tb:options": {
+        "name": "SeleniumBase Test"
+    }
+}
+```
+
+(Note that the browser is now being specified in the capabilities file, rather than with `--BROWSER` when using a **remote** Selenium Grid. If using a **local** Selenium Grid, specify the browser, eg: `--firefox`.)
 
 <div><b>You can generate specific desired capabilities using:</b></div>
 
@@ -81,7 +98,7 @@ caps['KEY'] = False
 
 (Each pair must be on a separate line. You can interchange single and double quotes.)
 
-You can also swap ``--browser=remote`` with an actual browser, eg ``--browser=chrome``, which will combine the default SeleniumBase desired capabilities with those that were specified in the capabilities file when using ``--cap_file=FILE.py``. Capabilities will override other parameters, so if you set the browser to one thing and the capabilities browser to another, SeleniumBase will use the capabilities browser.
+You can also swap `--browser=remote` with an actual browser, eg `--browser=chrome`, which will combine the default SeleniumBase desired capabilities with those that were specified in the capabilities file when using `--cap_file=FILE.py`. Capabilities will override other parameters, so if you set the browser to one thing and the capabilities browser to another, SeleniumBase will use the capabilities browser.
 
 You'll need default SeleniumBase capabilities for:
 * Using a proxy server (not the same as a Selenium Grid server)
@@ -98,13 +115,13 @@ pytest test_swag_labs.py --cap-string='{"browserName":"chrome","name":"test1"}' 
 
 (Enclose cap-string in single quotes. Enclose parameter keys in double quotes.)
 
-If you pass ``"*"`` into the ``"name"`` field of ``--cap-string``, the name will become the test identifier. Eg:
+If you pass `"*"` into the `"name"` field of `--cap-string`, the name will become the test identifier. Eg:
 
 ```zsh
 pytest my_first_test.py --cap-string='{"browserName":"chrome","name":"*"}' --server="127.0.0.1" --browser=chrome
 ```
 
-Example name: ``"my_first_test.MyTestClass.test_basics"``
+Example name: `"my_first_test.MyTestClass.test_basics"`
 
 <h3>Using a local Selenium Grid</h3>
 
