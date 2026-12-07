@@ -465,7 +465,7 @@ class BaseCase(unittest.TestCase):
         pre_action_url = None
         with suppress(Exception):
             pre_action_url = self.driver.current_url
-        pre_window_count = len(self.driver.window_handles)
+        pre_window_count = self._get_num_handles()
         try:
             if (
                 by == By.LINK_TEXT
@@ -633,7 +633,7 @@ class BaseCase(unittest.TestCase):
                             original_selector=original_selector,
                         )
                         self.__element_click(element)
-        latest_window_count = len(self.driver.window_handles)
+        latest_window_count = self._get_num_handles()
         if (
             latest_window_count > pre_window_count
             and (
@@ -1727,7 +1727,7 @@ class BaseCase(unittest.TestCase):
         pre_action_url = None
         with suppress(Exception):
             pre_action_url = self.driver.current_url
-        pre_window_count = len(self.driver.window_handles)
+        pre_window_count = self._get_num_handles()
         try:
             element = self.wait_for_link_text_visible(link_text, timeout=0.2)
             self.__demo_mode_highlight_if_active(link_text, by="link text")
@@ -1777,7 +1777,7 @@ class BaseCase(unittest.TestCase):
                     link_text, timeout=settings.MINI_TIMEOUT
                 )
                 self.__element_click(element)
-        latest_window_count = len(self.driver.window_handles)
+        latest_window_count = self._get_num_handles()
         if (
             latest_window_count > pre_window_count
             and (
@@ -1829,7 +1829,7 @@ class BaseCase(unittest.TestCase):
         pre_action_url = None
         with suppress(Exception):
             pre_action_url = self.driver.current_url
-        pre_window_count = len(self.driver.window_handles)
+        pre_window_count = self._get_num_handles()
         try:
             element = self.wait_for_partial_link_text(
                 partial_link_text, timeout=0.2
@@ -1891,7 +1891,7 @@ class BaseCase(unittest.TestCase):
                     partial_link_text, timeout=settings.MINI_TIMEOUT
                 )
                 self.__element_click(element)
-        latest_window_count = len(self.driver.window_handles)
+        latest_window_count = self._get_num_handles()
         if (
             latest_window_count > pre_window_count
             and (
@@ -2335,7 +2335,7 @@ class BaseCase(unittest.TestCase):
         pre_action_url = None
         with suppress(Exception):
             pre_action_url = self.driver.current_url
-        pre_window_count = len(self.driver.window_handles)
+        pre_window_count = self._get_num_handles()
         click_count = 0
         for element in elements:
             if limit and limit > 0 and click_count >= limit:
@@ -2368,7 +2368,7 @@ class BaseCase(unittest.TestCase):
                         click_count += 1
                         self.wait_for_ready_state_complete()
                 except (Stale_Exception, ENI_Exception):
-                    latest_window_count = len(self.driver.window_handles)
+                    latest_window_count = self._get_num_handles()
                     if (
                         latest_window_count > pre_window_count
                         and (
@@ -2381,7 +2381,7 @@ class BaseCase(unittest.TestCase):
                     ):
                         self.__switch_to_newest_window_if_not_blank()
                     return  # Probably on new page / Elements are all stale
-        latest_window_count = len(self.driver.window_handles)
+        latest_window_count = self._get_num_handles()
         if (
             latest_window_count > pre_window_count
             and (
@@ -2424,7 +2424,7 @@ class BaseCase(unittest.TestCase):
         pre_action_url = None
         with suppress(Exception):
             pre_action_url = self.driver.current_url
-        pre_window_count = len(self.driver.window_handles)
+        pre_window_count = self._get_num_handles()
         try:
             if scroll:
                 self.__scroll_to_element(element)
@@ -2444,7 +2444,7 @@ class BaseCase(unittest.TestCase):
                 number = 0
             element = elements[number]
             self.__element_click(element)
-        latest_window_count = len(self.driver.window_handles)
+        latest_window_count = self._get_num_handles()
         if (
             latest_window_count > pre_window_count
             and (
@@ -2488,14 +2488,14 @@ class BaseCase(unittest.TestCase):
         pre_action_url = None
         with suppress(Exception):
             pre_action_url = self.driver.current_url
-        pre_window_count = len(self.driver.window_handles)
+        pre_window_count = self._get_num_handles()
         if self.recorder_mode:
             selector = js_utils.get_active_element_css(self.driver)
             self.click(selector)
             return
         else:
             self.execute_script("document.activeElement.click();")
-        latest_window_count = len(self.driver.window_handles)
+        latest_window_count = self._get_num_handles()
         if (
             latest_window_count > pre_window_count
             and (
@@ -2830,7 +2830,7 @@ class BaseCase(unittest.TestCase):
         pre_action_url = None
         with suppress(Exception):
             pre_action_url = self.driver.current_url
-        pre_window_count = len(self.driver.window_handles)
+        pre_window_count = self._get_num_handles()
         if self.recorder_mode and self.__current_url_is_recordable():
             if self.get_session_storage_item("pause_recorder") == "no":
                 if hover_by == By.XPATH:
@@ -2879,7 +2879,7 @@ class BaseCase(unittest.TestCase):
                 timeout,
                 js_click,
             )
-        latest_window_count = len(self.driver.window_handles)
+        latest_window_count = self._get_num_handles()
         if (
             latest_window_count > pre_window_count
             and (
@@ -2956,7 +2956,7 @@ class BaseCase(unittest.TestCase):
         pre_action_url = None
         with suppress(Exception):
             pre_action_url = self.driver.current_url
-        pre_window_count = len(self.driver.window_handles)
+        pre_window_count = self._get_num_handles()
         outdated_driver = False
         element = None
         try:
@@ -2984,7 +2984,7 @@ class BaseCase(unittest.TestCase):
                 click_by="css selector",
                 timeout=timeout,
             )
-        latest_window_count = len(self.driver.window_handles)
+        latest_window_count = self._get_num_handles()
         if (
             latest_window_count > pre_window_count
             and (
@@ -3148,7 +3148,7 @@ class BaseCase(unittest.TestCase):
         pre_action_url = None
         with suppress(Exception):
             pre_action_url = self.driver.current_url
-        pre_window_count = len(self.driver.window_handles)
+        pre_window_count = self._get_num_handles()
         try:
             if option_by == "index":
                 Select(element).select_by_index(option)
@@ -3205,7 +3205,7 @@ class BaseCase(unittest.TestCase):
                     )
             time.sleep(0.05)
             self.wait_for_ready_state_complete()
-        latest_window_count = len(self.driver.window_handles)
+        latest_window_count = self._get_num_handles()
         if (
             latest_window_count > pre_window_count
             and (
@@ -5297,7 +5297,7 @@ class BaseCase(unittest.TestCase):
             message = "Recorder Mode ACTIVE. [ESC]: Pause. [~`]: Resume."
             print("\n" + message)
             p_msg = "Recorder Mode ACTIVE.<br>[ESC]: Pause. [~`]: Resume."
-            self.post_message(p_msg, pause=False, style="error")
+            self.post_message(p_msg, pause=False, style="info")
 
     def __current_url_is_recordable(self):
         url = self.get_current_url()
@@ -5408,7 +5408,7 @@ class BaseCase(unittest.TestCase):
                     (
                         srt_actions[n - 1][0] == "click"
                         and int(srt_actions[n][3]) - int(srt_actions[n - 1][3])
-                        < 16
+                        < 22
                     )
                     or (
                         srt_actions[n - 1][0] == "js_cl"
@@ -5435,7 +5435,7 @@ class BaseCase(unittest.TestCase):
                     or srt_actions[n][0] == "jq_cl"
                 )
                 and (
-                    int(srt_actions[n][3]) - int(srt_actions[n - 1][3]) < 16
+                    int(srt_actions[n][3]) - int(srt_actions[n - 1][3]) < 22
                 )
             ):
                 srt_actions[n - 1][0] = "_skip"
@@ -7186,7 +7186,7 @@ class BaseCase(unittest.TestCase):
         pre_action_url = None
         with suppress(Exception):
             pre_action_url = self.driver.current_url
-        pre_window_count = len(self.driver.window_handles)
+        pre_window_count = self._get_num_handles()
         if self.recorder_mode and not self.__dont_record_js_click:
             time_stamp = self.execute_script("return Date.now();")
             tag_name = None
@@ -7268,7 +7268,7 @@ class BaseCase(unittest.TestCase):
             else:
                 click_script = """jQuery('%s').click();""" % css_selector
                 self.safe_execute_script(click_script)
-        latest_window_count = len(self.driver.window_handles)
+        latest_window_count = self._get_num_handles()
         if (
             latest_window_count > pre_window_count
             and (
@@ -12788,7 +12788,7 @@ class BaseCase(unittest.TestCase):
         presentation_folder = constants.Presentations.SAVED_FOLDER
         with suppress(Exception):
             while (
-                len(self.driver.window_handles) > 0
+                self._get_num_handles() > 0
                 and presentation_folder in self.get_current_url()
             ):
                 time.sleep(0.05)
@@ -13470,7 +13470,7 @@ class BaseCase(unittest.TestCase):
             with suppress(Exception):
                 print("\n*** Close the browser window to continue ***")
                 # Will also continue if manually navigating to a new page
-                while len(self.driver.window_handles) > 0 and (
+                while self._get_num_handles() > 0 and (
                     chart_folder in self.get_current_url()
                 ):
                     time.sleep(0.05)
@@ -13482,7 +13482,7 @@ class BaseCase(unittest.TestCase):
                     now_ms = time.time() * 1000.0
                     if now_ms >= stop_ms:
                         break
-                    if len(self.driver.window_handles) == 0:
+                    if self._get_num_handles() == 0:
                         break
                     if chart_folder not in self.get_current_url():
                         break
@@ -16246,8 +16246,8 @@ class BaseCase(unittest.TestCase):
                     url = self.get_current_url()
                     if url is not None:
                         has_url = True
-                    if len(self.driver.window_handles) > 1:
-                        while len(self.driver.window_handles) > 1:
+                    if self._get_num_handles() > 1:
+                        while self._get_num_handles() > 1:
                             self.switch_to_window(-1)
                             self.driver.close()
                         self.switch_to_window(0)
