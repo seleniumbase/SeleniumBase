@@ -992,8 +992,12 @@ def main():
         command == "recorder"
         or (command == "record" and len(command_args) == 0)
     ):
-        from seleniumbase.console_scripts import sb_recorder
-        sb_recorder.main()
+        if "--help" in command_args or "-h" in command_args:
+            print("")
+            show_recorder_usage()
+        else:
+            from seleniumbase.console_scripts import sb_recorder
+            sb_recorder.main()
     elif (
         command == "mkrec"
         or command == "codegen"
