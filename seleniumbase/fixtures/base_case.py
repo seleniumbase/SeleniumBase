@@ -6265,7 +6265,7 @@ class BaseCase(unittest.TestCase):
                     "sb.type(", "sb.press_keys("
                 )
                 action = action.replace(
-                    "sb.drag_and_drop(", "sb.gui_drag_and_drop("
+                    "sb.js_click(", "sb.click("
                 )
                 if "sb." in action:
                     method_name = action.split("sb.")[1].split("(")[0]
