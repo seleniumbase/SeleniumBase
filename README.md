@@ -9,7 +9,7 @@
 
 <h3 align="center">
     <a href="https://github.com/seleniumbase/SeleniumBase">
-    <img alt="SeleniumBase" src="https://seleniumbase.github.io/cdn/img/sb_banner_blue_3.jpg" width="820">
+    <img alt="SeleniumBase" src="https://seleniumbase.github.io/cdn/img/sb_banner_blue_5b.png" width="820">
     </a>
 </h3>
 
