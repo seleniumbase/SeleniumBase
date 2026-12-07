@@ -650,6 +650,7 @@ def Driver(
             if arg.startswith("--bl="):
                 binary_location = arg.split("--bl=")[1]
                 break
+    sb_config.settings.NEW_DRIVER_DIR = None
     if use_chromium and not binary_location:
         binary_location = "_chromium_"
     elif cft and not binary_location:
