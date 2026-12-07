@@ -126,6 +126,7 @@ class Config:
                     )
                 if not os.path.exists(binary_location):
                     from seleniumbase.console_scripts import sb_install
+                    sb_config.settings.NEW_DRIVER_DIR = None
                     sys_args = sys.argv  # Save a copy of sys args
                     sb_install.log_d("\nWarning: Chromium binary not found...")
                     sb_install.main(override="chromium")
@@ -174,6 +175,7 @@ class Config:
                     )
                 if not os.path.exists(binary_location):
                     from seleniumbase.console_scripts import sb_install
+                    sb_config.settings.NEW_DRIVER_DIR = None
                     sys_args = sys.argv  # Save a copy of sys args
                     sb_install.log_d(
                         "\nWarning: Chrome for Testing binary not found..."

@@ -22,6 +22,8 @@ Options:
     --edge  (Use Edge browser instead of Chrome.)
     --gui / --headed  (Use headed mode on Linux.)
     --uc / --undetected  (Use undetectable mode.)
+    --cdp  (Undetectable, and outputs as sb_cdp.)
+    --ee  ([SHIFT + ESC] will end the recording.)
     --overwrite  (Overwrite file when it exists.)
     --behave  (Also output Behave/Gherkin files.)
 
@@ -49,6 +51,8 @@ def invalid_run_command(msg=None):
     exp += "     --edge  (Use Edge browser instead of Chrome.)\n"
     exp += "     --gui / --headed  (Use headed mode on Linux.)\n"
     exp += "     --uc / --undetected  (Use undetectable mode.)\n"
+    exp += "     --cdp  (Undetectable, and outputs as sb_cdp.)\n"
+    exp += "     --ee  ([SHIFT + ESC] will end the recording.)\n"
     exp += "     --overwrite  (Overwrite file when it exists.)\n"
     exp += "     --behave  (Also output Behave/Gherkin files.)\n"
     exp += "  Output:\n"
@@ -159,14 +163,14 @@ def main():
                 if "linux" in sys.platform:
                     force_gui = True
             elif option.lower() in (
-                "--uc", "--cdp", "--undetected", "--undetectable"
+                "--uc", "--cdp", "--undetected", "--undetectable", "--stealth"
             ):
                 use_uc = True
             elif option.lower() in ("--rec-behave", "--behave", "--gherkin"):
                 rec_behave = True
             elif option.lower() in ("--rec-sb-mgr"):
                 rec_sb_mgr = True
-            elif option.lower() in ("--rec-sb-cdp"):
+            elif option.lower() in ("--rec-sb-cdp", "--cdp"):
                 rec_sb_cdp = True
             elif option.lower().startswith("--url="):
                 start_page = option[len("--url="):]
@@ -231,6 +235,29 @@ def main():
         d2.append("")
         d2.append("class RecorderTest(BaseCase):")
         d2.append("    def test_recording(self):")
+        if use_uc:
+            d2.append("        if self.undetectable:")
+            if (
+                start_page
+                and (
+                    start_page.startswith("http:")
+                    or start_page.startswith("https:")
+                    or start_page.startswith("file:")
+                )
+            ):
+                used_sp = start_page
+                if '"' not in start_page:
+                    used_sp = '"%s"' % start_page
+                elif "'" not in start_page:
+                    used_sp = "'%s'" % start_page
+                d2.append(
+                    "            self.activate_cdp_mode(\n"
+                    "                %s,\n"
+                    "                recorder=True,\n"
+                    "            )" % used_sp
+                )
+            else:
+                d2.append("            self.disconnect()")
         d2.append("        if self.recorder_ext:")
         d2.append("            print(")
         d2.append('                "\\n\\n%s\\n"' % msg)
@@ -239,7 +266,7 @@ def main():
         d2.append('            esc = "return document.sb_esc_end;"')
         d2.append("            start_time = self.time()")
         d2.append("            last_handles_num = self._get_num_handles()")
-        d2.append("            for i in range(1200):")
+        d2.append("            for i in range(1800):")
         d2.append("                try:")
         d2.append("                    self.execute_script(script)")
         d2.append("                    handles_num = self._get_num_handles()")

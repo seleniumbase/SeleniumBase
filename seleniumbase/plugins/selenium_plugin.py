@@ -1524,6 +1524,8 @@ class SeleniumBrowser(Plugin):
         sb_config.mobile_emulator = self.options.mobile_emulator
         sb_config.proxy_driver = self.options.proxy_driver
         sb_config.multi_proxy = self.options.multi_proxy
+        if hasattr(sb_config, "_sb_pdb_driver"):
+            sb_config._sb_pdb_driver = None
         # The driver will be received later
         self.driver = None
         test.test.driver = self.driver
@@ -1536,7 +1538,15 @@ class SeleniumBrowser(Plugin):
     def afterTest(self, test):
         try:
             # If the browser window is still open, close it now.
-            if (
+            if getattr(sb_config, "_sb_pdb_driver", None):
+                with suppress(Exception):
+                    if (
+                        not shared_utils.is_windows()
+                        or sb_config._sb_pdb_driver.service.process
+                    ):
+                        sb_config._sb_pdb_driver.quit()
+                        sb_config._sb_pdb_driver = None
+            elif (
                 not shared_utils.is_windows()
                 or test.test.browser == "ie"
                 or self.driver.service.process

@@ -78,7 +78,6 @@ plugins:
         - help_docs/verify_webdriver.md
         - help_docs/webdriver_installation.md
         - seleniumbase/masterqa/ReadMe.md
-        - seleniumbase/utilities/selenium_ide/ReadMe.md
         - seleniumbase/examples/chart_maker/ReadMe.md
   # - minify:
   #     minify_html: true
@@ -123,7 +122,6 @@ nav:
     - 🛂 MasterQA: seleniumbase/masterqa/ReadMe.md
     - 🗂️ Case Plans: help_docs/case_plans.md
     - 📱 Mobile Mode: help_docs/mobile_testing.md
-    - 🌐 Selenium Grid: seleniumbase/utilities/selenium_grid/ReadMe.md
     - 🖼️ Visual Testing: examples/visual_testing/ReadMe.md
     - 🤖 Azure Pipelines: integrations/azure/azure_pipelines/ReadMe.md
     - 🤖 Jenkins on Azure: integrations/azure/jenkins/ReadMe.md

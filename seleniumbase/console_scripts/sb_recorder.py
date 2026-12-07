@@ -9,7 +9,8 @@ Usage:
 
 Options:
     --uc / --undetected  (Use undetectable mode.)
-    --cdp  (Same as "--uc" and "--undetectable".)
+    --cdp  (Undetectable, and outputs as sb_cdp.)
+    --ee  ([SHIFT + ESC] will end the recording.)
     --behave  (Also output Behave/Gherkin files.)
 
 Output:
@@ -83,6 +84,7 @@ def do_recording(
     file_name,
     url,
     overwrite_enabled,
+    shift_escape_ends,
     brx,
     ucb,
     output_format,
@@ -170,8 +172,7 @@ def do_recording(
             command += " --use-chromium"
         if ucb:
             command += " --uc"
-        command_args = sys.argv[2:]
-        if "--ee" in command_args:
+        if shift_escape_ends:
             command += " --ee"
         command += add_on
         poll = None
@@ -219,6 +220,7 @@ def do_playback(file_name, brx, window, demo_mode=False):
     if (
         "--uc" in command_args
         or "--cdp" in command_args
+        or "--stealth" in command_args
         or "--undetected" in command_args
         or "--undetectable" in command_args
     ):
@@ -242,7 +244,7 @@ def create_tkinter_gui():
     default_file_name = "new_recording.py"
     window = tk.Tk()
     window.title("SeleniumBase Recorder App")
-    window.geometry("344x560")
+    window.geometry("344x610")
     my_font = ("TkDefaultFont", 11)
     frame = tk.Frame(window)
     frame.pack()
@@ -253,15 +255,15 @@ def create_tkinter_gui():
     entry = tk.Entry(window, textvariable=fname)
     entry.config(width=22)
     entry.pack(pady=(0.6, 0.2))
-    cbx = tk.IntVar()
-    chk = tk.Checkbutton(window, text="Overwrite existing files", variable=cbx)
-    chk.pack()
-    chk.select()
     use_stealth = False
     use_behave = False
     use_sb_mgr = False
     use_sb_cdp = False
     command_args = sys.argv[2:]
+    cbx = tk.IntVar()
+    chk = tk.Checkbutton(window, text="Overwrite existing files", variable=cbx)
+    chk.pack()
+    chk.select()
     if (
         "--uc" in command_args
         or "--cdp" in command_args
@@ -278,7 +280,7 @@ def create_tkinter_gui():
         use_behave = True
     if "--rec-sb-mgr" in command_args:
         use_sb_mgr = True
-    if "--rec-sb-cdp" in command_args:
+    if "--rec-sb-cdp" in command_args or "--cdp" in command_args:
         use_sb_cdp = True
 
     tk.Label(window, text="\nSelect a web browser to use:").pack()
@@ -359,6 +361,15 @@ def create_tkinter_gui():
     question_menu = tk.OptionMenu(window, frx, *options_list)
     question_menu.config(width=21)
     question_menu.pack(pady=(0.6, 0.2))
+    cbe = tk.IntVar()
+    chke = tk.Checkbutton(
+        window, text="[SHIFT + ESC] to end recording", variable=cbe
+    )
+    chke.pack()
+    if "--ee" in command_args:
+        chke.select()
+        # chke.config(state=tk.DISABLED)
+    tk.Label(window, text='Reg: "c" + [Enter] in breakpoint').pack()
 
     url = tk.StringVar()
     label = tk.Label(window, text="Enter a URL to start recording on:")
@@ -374,6 +385,7 @@ def create_tkinter_gui():
                 fname.get(),
                 url.get(),
                 cbx.get(),
+                cbe.get(),
                 brx.get(),
                 ucb.get(),
                 frx.get(),
@@ -403,6 +415,7 @@ def create_tkinter_gui():
             fname.get(),
             url.get(),
             cbx.get(),
+            cbe.get(),
             brx.get(),
             ucb.get(),
             frx.get(),

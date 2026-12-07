@@ -446,7 +446,6 @@ pip install -e .
 │    mkchart          [FILE.py] [LANG]             │
 │    print            [FILE] [OPTIONS]             │
 │    translate        [SB_FILE.py] [LANG] [ACTION] │
-│    convert          [WEBDRIVER_UNITTEST_FILE.py] │
 │    extract-objects  [SB_FILE.py]                 │
 │    inject-objects   [SB_FILE.py] [OPTIONS]       │
 │    objectify        [SB_FILE.py] [OPTIONS]       │
@@ -454,9 +453,6 @@ pip install -e .
 │    encrypt          (obfuscate a password)       │
 │    decrypt          (unobfuscate a password)     │
 │    proxy            (Start a basic proxy server) │
-│    download server  (Get Selenium Grid JAR file) │
-│    grid-hub         [start|stop] [OPTIONS]       │
-│    grid-node        [start|stop] --hub=[HOST/IP] │
 │                                                  │
 │ *  EXAMPLE => "sbase recorder --cdp"             │
 │ *  For command info => "sbase help [COMMAND]"    │
@@ -1108,11 +1104,8 @@ pytest user_agent_test.py --agent="Mozilla/5.0 (Nintendo 3DS; U; ; en) Version/1
 
 <ul>
 <li>You can set up a <a href="https://jenkins.io/" target="_blank" rel="noopener">Jenkins</a> build server for running tests at regular intervals. For a real-world Jenkins example of headless browser automation in action, check out the <a href="https://github.com/seleniumbase/SeleniumBase/blob/master/integrations/azure/jenkins/ReadMe.md">SeleniumBase Jenkins example on Azure</a> or the <a href="https://github.com/seleniumbase/SeleniumBase/blob/master/integrations/google_cloud/ReadMe.md">SeleniumBase Jenkins example on Google Cloud</a>.</li>
-
-<li>You can use <a href="https://selenium.dev/documentation/en/grid/" target="_blank" rel="noopener">the Selenium Grid</a> to scale your testing by distributing tests on several machines with parallel execution. To do this, check out the <a href="https://github.com/seleniumbase/SeleniumBase/tree/master/seleniumbase/utilities/selenium_grid">SeleniumBase selenium_grid folder</a>, which should have everything you need, including the <a href="https://github.com/seleniumbase/SeleniumBase/blob/master/seleniumbase/utilities/selenium_grid/ReadMe.md">Selenium Grid ReadMe</a> to help you get started.</li>
-
+<li>You can use <a href="https://selenium.dev/documentation/en/grid/" target="_blank" rel="noopener">the Selenium Grid</a> to scale your testing by distributing tests on several machines with parallel execution.<br />E.g. <code>pytest -n4 --protocol=https --server=IP_ADDRESS --port=PORT</code></li>
 <li>If you're using the <a href="https://github.com/seleniumbase/SeleniumBase/blob/master/help_docs/mysql_installation.md">SeleniumBase MySQL feature</a> to save results from tests running on a server machine, you can install <a href="https://dev.mysql.com/downloads/tools/workbench/">MySQL Workbench</a> to help you read & write from your DB more easily.</li>
-
 <li>If you're using AWS, you can set up an <a href="https://aws.amazon.com/s3/" target="_blank" rel="noopener">Amazon S3</a> account for saving log files and screenshots from your tests. To activate this feature, modify <a href="https://github.com/seleniumbase/SeleniumBase/blob/master/seleniumbase/config/settings.py">settings.py</a> with connection details in the S3 section, and add <code translate="no">--with-s3-logging</code> on the command-line when running your tests.</li>
 </ul>
 

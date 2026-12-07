@@ -19,22 +19,21 @@ If the necessary driver is not found in this location while running tests, Selen
 🎛️ You can also download specific versions of drivers. Examples:
 
 ```zsh
-sbase get chromedriver 114
-sbase get chromedriver 114.0.5735.90
+sbase get chromedriver 156
+sbase get chromedriver 156.0.8078.80
 sbase get chromedriver stable
 sbase get chromedriver beta
 sbase get chromedriver dev
 sbase get chromedriver canary
 sbase get chromedriver previous  # One major version before the stable version
 sbase get chromedriver mlatest  # Milestone latest version for detected browser
-sbase get edgedriver 115.0.1901.183
 ```
 
 (NOTE: `sbase` is a shortcut for `seleniumbase`)
 
 --------
 
-If you plan on using the [Selenium Grid integration](https://github.com/seleniumbase/SeleniumBase/blob/master/seleniumbase/utilities/selenium_grid/ReadMe.md) (which allows for ``remote`` webdriver), you'll need to put the drivers on your System PATH. On macOS and Linux, ``/usr/local/bin`` is a good PATH spot. On Windows, you may need to set the System PATH under Environment Variables to include the location where you placed the driver files. As a shortcut, you could place the driver files into your Python ``Scripts/`` folder in the location where you have Python installed, which should already be on your System PATH.
+If you plan on using the Selenium Grid (which allows for ``remote`` webdriver), you'll need to put the drivers on your System PATH. On macOS and Linux, ``/usr/local/bin`` is a good PATH spot. On Windows, you may need to set the System PATH under Environment Variables to include the location where you placed the driver files. As a shortcut, you could place the driver files into your Python ``Scripts/`` folder in the location where you have Python installed, which should already be on your System PATH.
 
 Here's where you can go to manually get web drivers from the source:
 
@@ -76,8 +75,8 @@ chmod +x /usr/local/bin/chromedriver
 ```
 
 ```zsh
-wget https://github.com/mozilla/geckodriver/releases/download/v0.35.0/geckodriver-v0.35.0-linux64.tar.gz
-tar xvfz geckodriver-v0.35.0-linux64.tar.gz
+wget https://github.com/mozilla/geckodriver/releases/download/v0.37.1/geckodriver-v0.37.1-linux64.tar.gz
+tar xvfz geckodriver-v0.37.1-linux64.tar.gz
 mv geckodriver /usr/local/bin/
 chmod +x /usr/local/bin/geckodriver
 ```

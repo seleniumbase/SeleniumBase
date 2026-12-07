@@ -23,7 +23,6 @@ sbase record new_test.py
 sbase record
 sbase mkpres new_presentation.py
 sbase mkchart new_chart.py
-sbase convert webdriver_unittest_file.py
 sbase print my_first_test.py -n
 sbase translate my_first_test.py --zh -p
 sbase extract-objects my_first_test.py
@@ -34,11 +33,9 @@ sbase encrypt
 sbase decrypt
 sbase proxy
 sbase proxy --hostname=127.0.0.1 --port=8899
-sbase download server
-sbase grid-hub start
-sbase grid-node start --hub=127.0.0.1
 """
 import colorama
+import os
 import sys
 import time
 from contextlib import suppress
@@ -83,19 +80,15 @@ def show_basic_usage():
     sc += "│    mkchart          [FILE.py] [LANG]             │\n"
     sc += "│    print            [FILE] [OPTIONS]             │\n"
     sc += "│    translate        [SB_FILE.py] [LANG] [ACTION] │\n"
-    sc += "│    convert          [WEBDRIVER_UNITTEST_FILE.py] │\n"
     sc += "│    extract-objects  [SB_FILE.py]                 │\n"
     sc += "│    inject-objects   [SB_FILE.py] [OPTIONS]       │\n"
     sc += "│    objectify        [SB_FILE.py] [OPTIONS]       │\n"
     sc += "│    revert-objects   [SB_FILE.py] [OPTIONS]       │\n"
-    sc += "│    encrypt / obfuscate                           │\n"
-    sc += "│    decrypt / unobfuscate                         │\n"
+    sc += "│    encrypt          (obfuscate a password)       │\n"
+    sc += "│    decrypt          (unobfuscate a password)     │\n"
     sc += "│    proxy            (Start a basic proxy server) │\n"
-    sc += "│    download server  (Get Selenium Grid JAR file) │\n"
-    sc += "│    grid-hub         [start|stop] [OPTIONS]       │\n"
-    sc += "│    grid-node        [start|stop] --hub=[HOST/IP] │\n"
     sc += "│                                                  │\n"
-    sc += '│ *  EXAMPLE => "sbase get chromedriver stable"    │\n'
+    sc += '│ *  EXAMPLE => "sbase recorder --cdp"             │\n'
     sc += '│ *  For command info => "sbase help [COMMAND]"    │\n'
     sc += '│ *  For info on all commands => "sbase --help"    │\n'
     sc += "╰──────────────────────────────────────────────────╯"
@@ -321,6 +314,7 @@ def show_mkrec_usage():
     print("     --edge  (Use Edge browser instead of Chrome.)")
     print("     --gui / --headed  (Use headed mode on Linux.)")
     print("     --uc / --undetected  (Use undetectable mode.)")
+    print("     --cdp  (Undetectable, and outputs as sb_cdp.)")
     print("     --ee  (Use SHIFT + ESC to end the recording.)")
     print("     --overwrite  (Overwrite file when it exists.)")
     print("     --behave  (Also output Behave/Gherkin files.)")
@@ -369,6 +363,8 @@ def show_recorder_usage():
     print("     OR:    sbase recorder [OPTIONS]")
     print("  Options:")
     print("     --uc / --undetected  (Use undetectable mode.)")
+    print("     --cdp  (Undetectable, and outputs as sb_cdp.)")
+    print("     --ee  (Use SHIFT + ESC to end the recording.)")
     print("     --behave  (Also output Behave/Gherkin files.)")
     print("  Output:")
     print("     Launches the SeleniumBase Recorder Desktop App.")
@@ -426,24 +422,6 @@ def show_mkchart_usage():
     print("     By default, the slides are written in English,")
     print('     and use a "sky" theme with "slide" transition.')
     print("     The chart can be used as a basic boilerplate.")
-    print("")
-
-
-def show_convert_usage():
-    c2 = colorama.Fore.BLUE + colorama.Back.LIGHTGREEN_EX
-    c3 = colorama.Fore.BLUE + colorama.Back.LIGHTYELLOW_EX
-    cr = colorama.Style.RESET_ALL
-    sc = "  " + c2 + "** " + c3 + "convert" + c2 + " **" + cr
-    print(sc)
-    print("")
-    print("  Usage:")
-    print("     seleniumbase convert [WEBDRIVER_UNITTEST_FILE.py]")
-    print("     OR:    sbase convert [WEBDRIVER_UNITTEST_FILE.py]")
-    print("  Output:")
-    print("     Converts a Selenium IDE exported WebDriver unittest")
-    print("     file into a SeleniumBase file. Adds _SB to the new")
-    print("     file name while keeping the original file intact.")
-    print("     (Works with Katalon Recorder Selenium scripts.)")
     print("")
 
 
@@ -615,73 +593,6 @@ def show_decrypt_usage():
     print("")
 
 
-def show_download_usage():
-    c2 = colorama.Fore.BLUE + colorama.Back.LIGHTGREEN_EX
-    c3 = colorama.Fore.BLUE + colorama.Back.LIGHTYELLOW_EX
-    cr = colorama.Style.RESET_ALL
-    sc = "  " + c2 + "** " + c3 + "download" + c2 + " **" + cr
-    print(sc)
-    print("")
-    print("  Usage:")
-    print("     seleniumbase download server")
-    print("     OR:    sbase download server")
-    print("  Output:")
-    print("     Downloads the Selenium Standalone Server.")
-    print("     (Server is required for using your own Selenium Grid.)")
-    print("")
-
-
-def show_grid_hub_usage():
-    c2 = colorama.Fore.BLUE + colorama.Back.LIGHTGREEN_EX
-    c3 = colorama.Fore.BLUE + colorama.Back.LIGHTYELLOW_EX
-    cr = colorama.Style.RESET_ALL
-    sc = "  " + c2 + "** " + c3 + "grid-hub" + c2 + " **" + cr
-    print(sc)
-    print("")
-    print("  Usage:")
-    print("     seleniumbase grid-hub {start|stop|restart} [OPTIONS]")
-    print("     OR:    sbase grid-hub {start|stop|restart} [OPTIONS]")
-    print("  Options:")
-    print("     -v, --verbose  (Increase verbosity of logging output.)")
-    print("                    (Default: Quiet logging / not verbose.)")
-    print("     --timeout=TIMEOUT  (Close idle browser after TIMEOUT.)")
-    print("                        (The default TIMEOUT: 230 seconds.)")
-    print("                        (Use --timeout=0 to skip timeouts.)")
-    print("  Example:")
-    print("     seleniumbase grid-hub start")
-    print("  Output:")
-    print("     Controls the Selenium Grid Hub Server, which allows")
-    print("     for running tests on multiple machines in parallel")
-    print("     to speed up test runs and reduce the total time")
-    print("     of test suite execution.")
-    print('     You can "start" or "stop" the Grid Hub server.')
-    print("")
-
-
-def show_grid_node_usage():
-    c2 = colorama.Fore.BLUE + colorama.Back.LIGHTGREEN_EX
-    c3 = colorama.Fore.BLUE + colorama.Back.LIGHTYELLOW_EX
-    cr = colorama.Style.RESET_ALL
-    sc = "  " + c2 + "** " + c3 + "grid-node" + c2 + " **" + cr
-    print(sc)
-    print("")
-    print("  Usage:")
-    print("     seleniumbase grid-node {start|stop|restart} [OPTIONS]")
-    print("     OR:    sbase grid-node {start|stop|restart} [OPTIONS]")
-    print("  Options:")
-    print("     --hub=[HOST/IP]  (The Grid Hub Hostname / IP Address.)")
-    print("                           (Default: 127.0.0.1 if not set.)")
-    print("     -v, --verbose  (Increase verbosity of logging output.)")
-    print("                    (Default: Quiet logging / Not verbose.)")
-    print("  Example:")
-    print("     seleniumbase grid-node start --hub=127.0.0.1")
-    print("  Output:")
-    print("     Controls the Selenium Grid node, which serves as a")
-    print("     worker machine for your Selenium Grid Hub server.")
-    print('     You can "start" or "stop" the Grid node.')
-    print("")
-
-
 def get_version_info():
     # from pkg_resources import get_distribution
     # version = get_distribution("seleniumbase").version
@@ -705,7 +616,6 @@ def show_version_info():
 def get_package_location():
     # from pkg_resources import get_distribution
     # location = get_distribution("seleniumbase").location
-    import os
     import seleniumbase
 
     location = os.path.dirname(os.path.realpath(seleniumbase.__file__))
@@ -963,7 +873,6 @@ def show_detailed_help():
     show_recorder_usage()
     show_mkpres_usage()
     show_mkchart_usage()
-    show_convert_usage()
     show_print_usage()
     show_translate_usage()
     show_extract_objects_usage()
@@ -972,9 +881,6 @@ def show_detailed_help():
     show_revert_objects_usage()
     show_encrypt_usage()
     show_decrypt_usage()
-    show_download_usage()
-    show_grid_hub_usage()
-    show_grid_node_usage()
     print(
         '* (Use "' + c3 + "pytest" + cr + '" or "' + c3 + ''
         '' + "python" + cr + '" for running tests) *\n'
@@ -984,6 +890,37 @@ def show_detailed_help():
 def main():
     command = None
     command_args = None
+    if "UV" in os.environ:
+        try:
+            from mcp_servers.server import main as mcp_main
+        except Exception:
+            import subprocess
+
+            uv_bin = os.environ["UV"]
+            print("`mcp` wasn't found. Installing now...")
+            try:
+                subprocess.run(
+                    [
+                        uv_bin,
+                        "pip",
+                        "install",
+                        "--python",
+                        sys.executable,
+                        "mcp",
+                    ],
+                    stdout=subprocess.DEVNULL,
+                    stderr=sys.stderr,
+                    check=True,
+                )
+            except Exception as exc:
+                print(
+                    f"Failed to install 'mcp' via uv: {exc}",
+                    file=sys.stderr,
+                )
+                return
+            from mcp_servers.server import main as mcp_main
+        mcp_main()
+        return
     num_args = len(sys.argv)
     if num_args == 1:
         show_basic_usage()
@@ -1055,8 +992,12 @@ def main():
         command == "recorder"
         or (command == "record" and len(command_args) == 0)
     ):
-        from seleniumbase.console_scripts import sb_recorder
-        sb_recorder.main()
+        if "--help" in command_args or "-h" in command_args:
+            print("")
+            show_recorder_usage()
+        else:
+            from seleniumbase.console_scripts import sb_recorder
+            sb_recorder.main()
     elif (
         command == "mkrec"
         or command == "codegen"
@@ -1099,13 +1040,6 @@ def main():
         else:
             show_basic_usage()
             show_mkchart_usage()
-    elif command == "convert":
-        if len(command_args) == 1:
-            from seleniumbase.utilities.selenium_ide import convert_ide
-            convert_ide.main()
-        else:
-            show_basic_usage()
-            show_convert_usage()
     elif command == "print":
         if len(command_args) >= 1:
             from seleniumbase.console_scripts import sb_print
@@ -1163,29 +1097,6 @@ def main():
         else:
             show_basic_usage()
             show_decrypt_usage()
-    elif command == "download":
-        if len(command_args) >= 1 and command_args[0].lower() == "server":
-            from seleniumbase.utilities.selenium_grid import (
-                download_selenium_server,
-            )
-            download_selenium_server.main(force_download=True)
-        else:
-            show_basic_usage()
-            show_download_usage()
-    elif command == "grid-hub" or command == "grid_hub":
-        if len(command_args) >= 1:
-            from seleniumbase.utilities.selenium_grid import grid_hub
-            grid_hub.main()
-        else:
-            show_basic_usage()
-            show_grid_hub_usage()
-    elif command == "grid-node" or command == "grid_node":
-        if len(command_args) >= 1:
-            from seleniumbase.utilities.selenium_grid import grid_node
-            grid_node.main()
-        else:
-            show_basic_usage()
-            show_grid_node_usage()
     elif command == "version" or command == "--version" or command == "-v":
         if len(command_args) == 0:
             from seleniumbase.console_scripts import logo_helper
@@ -1286,10 +1197,6 @@ def main():
                 print("")
                 show_mkchart_usage()
                 return
-            elif command_args[0] == "convert":
-                print("")
-                show_convert_usage()
-                return
             elif command_args[0] == "print":
                 print("")
                 show_print_usage()
@@ -1329,18 +1236,6 @@ def main():
             elif command_args[0] == "unobfuscate":
                 print("")
                 show_decrypt_usage()
-                return
-            elif command_args[0] == "download":
-                print("")
-                show_download_usage()
-                return
-            elif command_args[0] == "grid-hub":
-                print("")
-                show_grid_hub_usage()
-                return
-            elif command_args[0] == "grid-node":
-                print("")
-                show_grid_node_usage()
                 return
         show_detailed_help()
     else:

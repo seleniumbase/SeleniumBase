@@ -2,7 +2,7 @@
 
 <h2><a href="https://github.com/seleniumbase/SeleniumBase/"><img src="https://seleniumbase.github.io/img/logo6.png" title="SeleniumBase" width="32"></a> Console Scripts 💻</h2>
 
-🌟 SeleniumBase console scripts can do many things, such as downloading web drivers, creating test directories with config files, activating the SeleniumBase Recorder, launching the SeleniumBase Commander, translating tests into other languages, running a Selenium Grid, and more.
+🌟 SeleniumBase console scripts can do many things, such as downloading web drivers, creating test directories with config files, activating the SeleniumBase Recorder, launching the SeleniumBase Commander, translating tests into other languages, and more.
 
 * Usage: `seleniumbase [COMMAND] [PARAMETERS]`
 
@@ -30,7 +30,6 @@ COMMANDS:
       mkchart          [FILE.py] [LANG]
       print            [FILE] [OPTIONS]
       translate        [SB_FILE.py] [LANG] [ACTION]
-      convert          [WEBDRIVER_UNITTEST_FILE.py]
       extract-objects  [SB_FILE.py]
       inject-objects   [SB_FILE.py] [OPTIONS]
       objectify        [SB_FILE.py] [OPTIONS]
@@ -38,9 +37,6 @@ COMMANDS:
       encrypt          (obfuscate a password)
       decrypt          (unobfuscate a password)
       proxy            (Start a basic proxy server)
-      download server  (Get Selenium Grid JAR file)
-      grid-hub         [start|stop] [OPTIONS]
-      grid-node        [start|stop] --hub=[HOST/IP]
  * (EXAMPLE: "sbase recorder --cdp") *
 
     Type "sbase help [COMMAND]" for specific command info.
@@ -676,21 +672,6 @@ Reverts the changes made by `seleniumbase objectify ...` or
 seleniumbase Python file. Objects will get replaced by
 selectors stored in the "page_objects.py" file.
 
-<h3><code>convert</code></h3>
-
-* Usage:
-
-```zsh
-sbase convert [WEBDRIVER_UNITTEST_FILE.py]
-```
-
-* Output:
-
-Converts a Selenium IDE exported WebDriver unittest
-file into a SeleniumBase file. Adds `_SB` to the
-new filename while keeping the original file intact.
-Works on both Selenium IDE & Katalon Recorder scripts.
-
 <h3><code>encrypt</code> / <code>obfuscate</code></h3>
 
 * Usage:
@@ -733,63 +714,6 @@ sbase proxy [OPTIONS]
 
 Launch a basic proxy server on the current machine.
 (Uses `127.0.0.1:8899` as the default address.)
-
-<h3><code>download</code></h3>
-
-* Usage:
-
-```zsh
-sbase download server
-```
-
-* Output:
-
-Downloads the Selenium Server JAR file for Grid usage.
-(That JAR file is required when using a Selenium Grid)
-
-<h3><code>grid-hub</code></h3>
-
-* Usage:
-
-```zsh
-sbase grid-hub [start|stop|restart] [OPTIONS]
-```
-
-* Options:
-
-```zsh
--v / --verbose  (Increases verbosity of logging output.)
---timeout=TIMEOUT  (Close idle browser windows after TIMEOUT seconds.)
-```
-
-* Output:
-
-Controls the Selenium Grid Hub server, which allows
-for running tests on multiple machines in parallel
-to speed up test runs and reduce the total time
-of test suite execution.
-You can start, restart, or stop the Grid Hub server.
-
-<h3><code>grid-node</code></h3>
-
-* Usage:
-
-```zsh
-sbase grid-node [start|stop|restart] [OPTIONS]
-```
-
-* Options:
-
-```zsh
---hub=HUB_IP (Grid Hub IP Address. Default: `127.0.0.1`)
--v / --verbose  (Increases verbosity of logging output.)
-```
-
-* Output:
-
-Controls the Selenium Grid node, which serves as a
-worker machine for your Selenium Grid Hub server.
-You can start, restart, or stop the Grid node.
 
 --------
 

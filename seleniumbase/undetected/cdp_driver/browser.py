@@ -606,9 +606,16 @@ class Browser:
                 await self.set_auth(proxy_user, proxy_pass, self.tabs[0])
                 time.sleep(0.25)
         await connection.sleep(0.15)
-        frame_id, loader_id, *_ = await connection.send(
-            cdp.page.navigate(url)
-        )
+        try:
+            frame_id, loader_id, *_ = await connection.send(
+                cdp.page.navigate(url)
+            )
+        except Exception:
+            await connection.sleep(0.05)
+            await self.wait(0.05)
+            frame_id, loader_id, *_ = await connection.send(
+                cdp.page.navigate(url)
+            )
         major_browser_version = None
         try:
             major_browser_version = (
@@ -616,6 +623,11 @@ class Browser:
             )
         except Exception:
             pass
+        if (
+            not hasattr(sb_config, "binary_location")
+            or not sb_config.binary_location
+        ):
+            sb_config.binary_location = "_chrome_"
         if (
             _cdp_recorder
             and (
@@ -626,18 +638,93 @@ class Browser:
                         not major_browser_version
                         or major_browser_version >= 142
                     )
+                    and not any(
+                        name in sb_config.binary_location
+                        for name in (
+                            "chromium", "cft", "brave", "opera", "comet",
+                        )
+                    )
                 )
             )
         ):
             # (The code below is for the Chrome 142 extension fix)
             from seleniumbase.js_code.recorder_js import recorder_js
-            recorder_code = (
-                """window.onload = function() { %s };""" % recorder_js
-            )
+
+            cdp_page_asteond = cdp.page.add_script_to_evaluate_on_new_document
+            await connection.send(cdp.page.enable())
             await connection.send(
-                cdp.page.add_script_to_evaluate_on_new_document(recorder_code)
+                cdp.page.add_script_to_evaluate_on_new_document(
+                    source=recorder_js, run_immediately=False
+                )
             )
-            await connection.sleep(0.25)
+            if not getattr(self, "_recorder_new_tab_hooked", False):
+                self._recorder_new_tab_hooked = True
+                browser_ref = self
+                rec_js = recorder_js
+                configured_targets: set[str] = set()
+
+                async def _apply_recorder_to_target(
+                    target_id: str, evaluate_now: bool = True
+                ):
+                    target_tab = None
+                    for _ in range(25):
+                        target_tab = next(
+                            (
+                                item
+                                for item in browser_ref.targets
+                                if item.target_id == target_id
+                            ),
+                            None,
+                        )
+                        if target_tab is not None:
+                            break
+                        await asyncio.sleep(0.02)
+                    if target_tab is None:
+                        return
+                    with suppress(Exception):
+                        if target_id not in configured_targets:
+                            configured_targets.add(target_id)
+                            await target_tab.send(cdp.page.enable())
+                            await target_tab.send(
+                                cdp_page_asteond(
+                                    source=rec_js, run_immediately=True,
+                                )
+                            )
+                        if evaluate_now:
+                            await asyncio.sleep(0.1)
+                            await target_tab.evaluate(rec_js)
+
+                async def _on_target_created(
+                    event: cdp.target.TargetCreated,
+                ):
+                    target_info = event.target_info
+                    if (target_info.type_ or "page") == "page":
+                        await _apply_recorder_to_target(
+                            target_info.target_id, evaluate_now=True
+                        )
+
+                async def _on_target_changed(
+                    event: cdp.target.TargetInfoChanged,
+                ):
+                    target_info = event.target_info
+                    if (target_info.type_ or "page") == "page":
+                        await _apply_recorder_to_target(
+                            target_info.target_id, evaluate_now=True
+                        )
+
+                self.connection.add_handler(
+                    cdp.target.TargetCreated,
+                    lambda event: asyncio.create_task(
+                        _on_target_created(event)
+                    ),
+                )
+                self.connection.add_handler(
+                    cdp.target.TargetInfoChanged,
+                    lambda event: asyncio.create_task(
+                        _on_target_changed(event)
+                    ),
+                )
+            await connection.sleep(0.05)
             await self.wait(0.05)
             await connection.send(cdp.runtime.evaluate(recorder_js))
         # Update the frame_id on the tab
