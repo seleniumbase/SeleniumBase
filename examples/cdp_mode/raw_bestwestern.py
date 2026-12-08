@@ -6,27 +6,25 @@ with SB(uc=True, test=True, locale="en", guest=True) as sb:
     sb.sleep(3)
     sb.click_if_visible(".onetrust-close-btn-handler")
     sb.sleep(1)
-    sb.click("input#destination-input")
+    sb.click_if_visible('[aria-label*="Dismiss"]')
+    sb.sleep(0.2)
+    sb.click("input#destination-selector-desktop")
     sb.sleep(2)
     location = "Palm Springs, CA, USA"
-    sb.press_keys("input#destination-input", location)
+    sb.press_keys("input#destination-selector-desktop", location)
     sb.sleep(1)
-    sb.click("ul#google-suggestions li")
+    sb.click("#destination-selector-desktop-option-0")
     sb.sleep(1)
-    sb.click("button#btn-modify-stay-update")
+    sb.click('button[aria-label="Find a hotel"]')
     sb.sleep(4)
-    sb.click("label#available-label")
-    sb.sleep(2.5)
     print("Best Western Hotels in %s:" % location)
-    summary_details = sb.get_text("#summary-details-column")
-    dates = summary_details.split("DESTINATION")[-1]
-    dates = dates.split(" CHECK-OUT")[0].strip() + " CHECK-OUT"
+    dates = sb.get_text("#custom-picker-input")
     dates = dates.replace("  ", " ")
     print("(Dates: %s)" % dates)
-    flip_cards = sb.select_all(".flipCard")
-    for i, flip_card in enumerate(flip_cards):
-        hotel = flip_card.query_selector(".hotelName")
-        price = flip_card.query_selector(".priceSection")
+    results = sb.select_all("article.bw-select-hotel-card")
+    for i, result in enumerate(results):
+        hotel = result.query_selector("h3.bw-select-hotel-card__name")
+        price = result.query_selector("span.bw-currency-value")
         if hotel and price:
             print("* %s: %s => %s" % (
                 i + 1, hotel.text.strip(), price.text.strip())
