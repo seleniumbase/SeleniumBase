@@ -439,6 +439,7 @@ sbase codegen new_test.py --url=wikipedia.org
 --edge  (Use Edge browser instead of Chrome.)
 --gui / --headed  (Use headed mode on Linux.)
 --uc / --undetected  (Use undetectable mode.)
+--cdp  (Undetectable, and outputs as sb_cdp.)
 --ee  (Use SHIFT + ESC to end the recording.)
 --overwrite  (Overwrite file when it exists.)
 --behave  (Also output Behave/Gherkin files.)
@@ -461,6 +462,8 @@ sbase recorder [OPTIONS]
 
 ```zsh
 --uc / --undetected  (Use undetectable mode.)
+--cdp  (Undetectable, and outputs as sb_cdp.)
+--ee  (Use SHIFT + ESC to end the recording.)
 --behave  (Also output Behave/Gherkin files.)
 ```
 
