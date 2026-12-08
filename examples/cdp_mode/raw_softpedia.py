@@ -3,6 +3,8 @@ from seleniumbase import SB
 with SB(uc=True, test=True, ad_block=True) as sb:
     sb.activate_cdp_mode()
     sb.goto("https://www.softpedia.com/")
+    sb.sleep(2)
+    sb.solve_captcha()
     search_box = 'input[name="search_term"]'
     search = "3D Model Lab"
     sb.click(search_box)

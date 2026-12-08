@@ -3,9 +3,9 @@ from seleniumbase import SB
 with SB(uc=True, test=True, guest=True) as sb:
     sb.activate_cdp_mode()
     sb.goto("https://iphey.com")
-    sb.sleep(7)
+    sb.sleep(5)
     trustworthy = "#hero-status"
-    sb.assert_element(trustworthy)
+    sb.assert_element(trustworthy, timeout=12)
     sb.assert_text("Trustworthy", trustworthy)
     sb.highlight(trustworthy, loops=10, scroll=False)
     items = sb.find_elements('a[style*="check-circle"]')

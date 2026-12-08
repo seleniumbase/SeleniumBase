@@ -8,36 +8,27 @@ with SB(uc=True, guest=True, test=True) as sb:
     sb.sleep(0.5)
     sb.click_if_visible("button.osano-cm-close")
     sb.sleep(0.5)
-    search_box = 'input[aria-describedby="search-instructions"]'
+    search_box = '[role="search"] input'
     search_term = "Thundering Brook Falls"
-    try:
-        sb.click('button[class*="ImmersiveSearch"]', timeout=3)
-    except Exception:
-        sb.hover_element("body")
-        sb.sleep(0.5)
-        sb.click('button[class*="ImmersiveSearch"]')
-    sb.sleep(0.5)
-    sb.sleep(0.5)
-    sb.wait_for_element(search_box)
-    sb.sleep(1.5)
-    sb.type(search_box, search_term + " Trail")
+    sb.click('[aria-haspopup="dialog"]')
+    sb.sleep(2)
+    sb.press_keys(search_box, search_term + " Trail")
     sb.sleep(2.5)
     sb.click('a span:contains("%s")' % search_term)
     sb.sleep(3.5)
     sb.click('button:contains("more")')
     sb.sleep(0.8)
     print("Description: (%s)\n" % sb.get_text("h1"))
-    print(sb.get_text('div[class*="Description_description"]'))
-    sb.scroll_to_bottom()
-    sb.sleep(1.5)
-    sb.click_if_visible('[aria-label="Close"]')
+    sb.click_if_visible('#modalBackground [aria-label="Close"]')
     sb.sleep(1.2)
-    summary = '[class*="ReviewSummary"] span'
+    sb.click_if_visible('#modalBackground button[title="Close"]')
+    print(sb.get_text('#overview [class*="_description"]'))
+    sb.scroll_to_bottom()
+    sb.sleep(0.6)
+    sb.click_if_visible('#modalBackground [aria-label="Close"]')
+    sb.sleep(1.2)
+    summary = '[class*="ReviewSummary"]'
     print("\nReview Summary:\n\n%s" % sb.get_text(summary))
-    reviews = sb.select_all('p[class*="styles_reviewText"]')
-    print("\nReviews:")
-    for review in reviews:
-        print("\n" + review.text)
     folder = "images_exported"
     file_name = "thundering_brook_falls.png"
     sb.scroll_to_top()
