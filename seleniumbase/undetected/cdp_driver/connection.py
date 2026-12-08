@@ -402,7 +402,11 @@ class Connection(metaclass=CantTouchThis):
                 continue
             match = re.search(pattern, user_agent)
             if match:
-                full_ver = cfg.full_version or match.group(1)
+                # full_ver = cfg.full_version or match.group(1)
+                full_ver = (
+                    cfg.full_version
+                    or self.browser.info["Browser"].split("/")[-1]
+                )
                 major_ver = (
                     cfg.major_version
                     or full_ver.split(".", 1)[0]
@@ -458,13 +462,9 @@ class Connection(metaclass=CantTouchThis):
                     )
                 )
             if primary_entry:
-                ver_str = primary_entry[1]
-                major_num = (
-                    int(ver_str) if ver_str.isdigit() else 0
-                )
-                grease_char = chr(ord("A") + (major_num % 26))
+                grease_char = "A"
                 grease_name = f"Not.{grease_char}/Brand"
-                grease_major = str((major_num % 90) + 10)
+                grease_major = "24"
                 ordered.append(
                     (
                         grease_name,
@@ -530,6 +530,8 @@ class Connection(metaclass=CantTouchThis):
             "wow64": bool(wow64),
         }
         sig = inspect.signature(cdp.emulation.UserAgentMetadata)
+        if "full_version" in sig.parameters:
+            ua_kwargs["full_version"] = full_ver
         if "form_factors" in sig.parameters:
             ua_kwargs["form_factors"] = form_factors
         elif "formFactors" in sig.parameters:
