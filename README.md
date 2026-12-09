@@ -8,14 +8,15 @@
 <meta property="og:image" content="https://seleniumbase.github.io/cdn/img/nice_logo_8t.png" />
 
 <h1 align="center">
-<img src="https://seleniumbase.io/cdn/img/logo9.png" title="SeleniumBase" width="116" /><br />SeleniumBase<br />
-<sub><small>Browser Automation / E2E Testing / Web Scraping / Anti-Detection</small></sub></h1>
+<img src="https://seleniumbase.io/cdn/img/logo9.png" title="SeleniumBase" width="116" /><br />SeleniumBase
+</h1>
 
-<h3 align="center">
+<h3 align="center">Browser Automation / E2E Testing / Web Scraping / Stealth</h3>
+<p align="center">
 <a href="https://trendshift.io/repositories/12493?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-12493" target="_blank" rel="noopener"><img src="https://trendshift.io/api/badge/repositories/12493" alt="seleniumbase%2SeleniumBase | Trendshift" width="250" height="55"/></a><br />
 <a href="https://pepy.tech/projects/seleniumbase?timeRange=threeMonths&category=version&includeCIDownloads=true&granularity=daily&viewType=line&versions=*"> <img src="https://static.pepy.tech/badge/seleniumbase" alt="Total Downloads"></a> <!-- Downloads per Month --> <a href="https://pepy.tech/projects/seleniumbase?timeRange=threeMonths&category=version&includeCIDownloads=true&granularity=daily&viewType=line&versions=*"> <img src="https://static.pepy.tech/badge/seleniumbase/month" alt="Downloads per Month"></a> <!-- Downloads per Week --> <a href="https://pepy.tech/projects/seleniumbase?timeRange=threeMonths&category=version&includeCIDownloads=true&granularity=daily&viewType=line&versions=*"> <img src="https://static.pepy.tech/badge/seleniumbase/week" alt="Downloads per Week"></a><br />
 <a href="https://pypi.python.org/pypi/seleniumbase" target="_blank" rel="noopener"><img src="https://img.shields.io/pypi/v/seleniumbase.svg?style=flat-square&color=3399EE" alt="PyPI version" height="20" /></a> <a href="https://github.com/seleniumbase/SeleniumBase/actions" target="_blank" rel="noopener"><img src="https://img.shields.io/github/actions/workflow/status/seleniumbase/SeleniumBase/python-package.yml?branch=master&style=flat-square&label=CI" alt="CI_status" height="20" /></a> <a href="https://seleniumbase.io" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/docs-seleniumbase.io-11BBAA.svg?style=flat-square" alt="SeleniumBase Docs" height="20" /></a> <a href="https://github.com/seleniumbase/SeleniumBase/blob/master/LICENSE" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/license-MIT-33A6C6.svg?style=flat-square" title="SeleniumBase" height="20" /></a> <a href="https://www.youtube.com/playlist?list=PLp9uKicxkBc5UIlGi2BuE3aWC7JyXpD3m" target="_blank" rel="noopener"><img src="https://badgen.net/badge/YouTube/playlist/BB55BB?icon=youtube" alt="YouTube" height="20" /></a>
-</h3>
+</p>
 
 <p align="center">
 <a href="#python_installation">🚀 Installing</a> |
