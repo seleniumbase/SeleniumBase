@@ -9,7 +9,7 @@
 
 <h1 align="center">
 <img src="https://seleniumbase.io/cdn/img/logo9.png" title="SeleniumBase" width="116" /><br />SeleniumBase<br />
-<sub><small><b>Browser Automation / E2E Testing / Web Scraping / Anti-Detection</b></small></sub></h1>
+<sub><small>Browser Automation / E2E Testing / Web Scraping / Anti-Detection</small></sub></h1>
 
 <h3 align="center">
 <a href="https://trendshift.io/repositories/12493?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-12493" target="_blank" rel="noopener"><img src="https://trendshift.io/api/badge/repositories/12493" alt="seleniumbase%2SeleniumBase | Trendshift" width="250" height="55"/></a><br />
@@ -88,7 +88,7 @@ sb.quit()
 ```
 
 <p align="left">
-<img src="https://seleniumbase.github.io/other/pmc_captcha_4.png" width="572" style="max-width: 100% !important; height: auto !important;" alt="Cloudflare Turnstile bypassed successfully" />
+<img src="https://seleniumbase.github.io/other/pmc_captcha_5.png" width="460" style="max-width: 100% !important; height: auto !important;" alt="Cloudflare Turnstile bypassed successfully" />
 </p>
 
 --------
