@@ -53,7 +53,7 @@ Run an example test in `--demo` mode: (highlight assertions)
 pytest test_swag_labs.py --demo
 ```
 
-<img src="https://seleniumbase.github.io/cdn/gif/swag_demo_3.gif" /><br />
+<img src="https://seleniumbase.github.io/cdn/gif/swag_demo_4.gif" /><br />
 
 --------
 
@@ -63,7 +63,7 @@ Run [test_coffee_cart.py](https://github.com/seleniumbase/SeleniumBase/blob/mast
 pytest test_coffee_cart.py --demo
 ```
 
-<img src="https://seleniumbase.github.io/cdn/gif/coffee_cart.gif" title="SeleniumBase Coffee App Example" alt="SeleniumBase Example" title="SeleniumBase Coffee App Example" />
+<img src="https://seleniumbase.github.io/cdn/gif/coffee_cart_2.gif" title="SeleniumBase Coffee App Example" alt="SeleniumBase Example" title="SeleniumBase Coffee App Example" />
 
 You can debug tests easily with the included `pdbp` (Pdb+) debugger:
 
