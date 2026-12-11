@@ -165,7 +165,7 @@ setup(
     ],
     python_requires=">=3.10",
     install_requires=[
-        'pip>=26.3',
+        'pip>=26.3.1',
         'packaging>=26.4',
         'setuptools>=84.2.1',
         'wheel>=0.48.0',
@@ -175,7 +175,7 @@ setup(
         'websockets~=16.1.1;python_version=="3.10"',
         'websockets>=17.4;python_version>="3.11"',
         'filelock==4.1.0;python_version=="3.10"',
-        'filelock>=4.3.3;python_version>="3.11"',
+        'filelock>=4.5.1;python_version>="3.11"',
         'fasteners>=0.20',
         'mycdp>=1.4.2',
         'pynose>=1.5.6',
@@ -193,7 +193,7 @@ setup(
         'pyreadline3>=3.5.4;platform_system=="Windows"',
         'tabcompleter>=1.4.1',
         'pdbp>=1.9.0',
-        'idna>=3.21',
+        'idna>=3.22',
         'charset-normalizer>=3.5.3,<4',
         'urllib3>=2.8.0,<3',
         'requests~=2.34.2',
@@ -204,7 +204,7 @@ setup(
         'trio-websocket~=0.12.2',
         'wsproto~=1.3.2',
         'websocket-client~=1.9.2',
-        'selenium==4.54.0',
+        'selenium==4.55.0',
         'cssselect~=1.5.0;python_version<"3.11"',
         'cssselect>=1.6.0,<2;python_version>="3.11"',
         'sortedcontainers==2.4.0',
@@ -219,7 +219,7 @@ setup(
         'pytest-ordering==0.6',
         'pytest-rerunfailures==16.3;python_version=="3.10"',
         'pytest-rerunfailures==16.7;python_version>="3.11"',
-        'pytest-xdist==3.8.0',
+        'pytest-xdist==3.9.0',
         'parameterized==0.9.0',
         'behave==1.2.6',  # Newer ones had issues
         'soupsieve~=2.10.0;python_version<"3.11.5"',
@@ -299,7 +299,7 @@ setup(
         # pip install -e .[playwright]
         # (For the Playwright integration.)
         "playwright": [
-            'playwright>=1.65.3',
+            'playwright>=1.66.0',
             'greenlet>=3.5.6',
         ],
         # pip install -e .[pyautogui]
@@ -310,7 +310,7 @@ setup(
         # pip install -e .[uv]
         # (For the MCP integration and more.)
         "uv": [
-            "uv>=0.13.13"
+            "uv>=0.13.14"
         ],
     },
     packages=[
