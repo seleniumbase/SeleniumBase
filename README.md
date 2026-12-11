@@ -2,14 +2,14 @@
 <!-- mcp-name: io.github.seleniumbase/seleniumbase -->
 
 <meta property="og:site_name" content="SeleniumBase">
-<meta property="og:title" content="SeleniumBase: Python Web Automation and E2E Testing. Includes stealth options." />
+<meta property="og:title" content="SeleniumBase: Python Web Automation, E2E Testing, and Stealth." />
 <meta property="og:description" content="Fast, easy, and reliable Web/UI testing with Python. Includes stealth options." />
 <meta property="og:keywords" content="Python, pytest, selenium, webdriver, testing, automation, seleniumbase, framework, dashboard, recorder, reports, screenshots">
 <meta property="og:image" content="https://seleniumbase.github.io/cdn/img/nice_logo_8t.png" />
 
 <h1>SeleniumBase</h1>
 
-<p align="center"><a href="https://github.com/seleniumbase/SeleniumBase/"><img src="https://seleniumbase.github.io/cdn/img/nice_logo_8t.png" alt="SeleniumBase" width="424" /></a></p>
+<p align="center"><a href="https://github.com/seleniumbase/SeleniumBase/"><img src="https://seleniumbase.github.io/cdn/img/nice_logo_8t.png" alt="SeleniumBase" width="416" /></a></p>
 
 <p align="center" class="hero__title"><b>All-in-one Browser Automation Framework:<br />Web Crawling / Testing / Scraping / Stealth</b></p>
 <p align="center">
@@ -55,18 +55,11 @@
 
 --------
 
-🐙 <a href="https://github.com/seleniumbase/SeleniumBase/blob/master/examples/cdp_mode/ReadMe.md"><b>CDP Mode</b></a> <b>bypasses bot-detection with Chromium-based browsers.</b>
-<ul>
-<li>(Examples: <a href="https://github.com/seleniumbase/SeleniumBase/tree/master/examples/cdp_mode">./examples/cdp_mode/</a>)</li>
-</ul>
-🎭 <a href="https://github.com/seleniumbase/SeleniumBase/blob/master/examples/cdp_mode/playwright/ReadMe.md"><b>Stealthy Playwright Mode</b></a> <b>extends CDP Mode's stealth to Playwright.</b>
-<ul>
-<li>(Examples: <a href="https://github.com/seleniumbase/SeleniumBase/tree/master/examples/cdp_mode/playwright">./examples/cdp_mode/playwright</a>)</li>
-</ul>
+🐙 <a href="https://github.com/seleniumbase/SeleniumBase/blob/master/examples/cdp_mode/ReadMe.md"><b>CDP Mode</b></a> <b>bypasses bot-detection with Chromium-based browsers.</b><br /><span>(Examples: <a href="https://github.com/seleniumbase/SeleniumBase/tree/master/examples/cdp_mode">./examples/cdp_mode/</a>)</span><br />
 
-📚 <b>SeleniumBase also has <a href="https://github.com/seleniumbase/SeleniumBase/blob/master/help_docs/syntax_formats.md">regular modes for E2E testing</a>.</b>
+🎭 <a href="https://github.com/seleniumbase/SeleniumBase/blob/master/examples/cdp_mode/playwright/ReadMe.md"><b>Stealthy Playwright Mode</b></a> <b>extends CDP Mode's stealth to Playwright.</b><br /><span>(Examples: <a href="https://github.com/seleniumbase/SeleniumBase/tree/master/examples/cdp_mode/playwright">./examples/cdp_mode/playwright</a>)</span><br />
 
-* 🧪 [**Over 200 end-to-end testing examples included**](https://github.com/seleniumbase/SeleniumBase/tree/master/examples).<br />(Many of those run with **[pytest](https://docs.pytest.org/en/stable/)** instead of **`python`**)
+📚 <b>SeleniumBase also has <a href="https://github.com/seleniumbase/SeleniumBase/blob/master/help_docs/syntax_formats.md">regular modes for E2E testing</a>.</b><br /><span>(Examples: <a href="https://github.com/seleniumbase/SeleniumBase/tree/master/examples/">./examples/</a> - Many run with <a href="https://docs.pytest.org/en/latest/how-to/usage.html"><b>pytest</b></a>.)</span><br />
 
 --------
 
@@ -89,7 +82,7 @@ sb.quit()
 ```
 
 <p align="left">
-<img src="https://seleniumbase.github.io/other/pmc_captcha_5.png" width="460" style="max-width: 100% !important; height: auto !important;" alt="Cloudflare Turnstile bypassed successfully" />
+<img src="https://seleniumbase.github.io/other/pmc_captcha_5.png" width="444" style="max-width: 100% !important; height: auto !important;" alt="Cloudflare Turnstile bypassed successfully" />
 </p>
 
 --------
@@ -243,21 +236,13 @@ pytest test_coffee_cart.py --demo
 
 <a id="multiple_examples"></a>
 
-<p align="left">📝 <a href="https://github.com/seleniumbase/SeleniumBase/blob/master/examples/test_demo_site.py" target="_blank" rel="noopener">This script</a> covers multiple actions with <code>pytest</code>:</p>
+<p align="left">📝 <a href="https://github.com/seleniumbase/SeleniumBase/blob/master/examples/test_demo_site.py" target="_blank" rel="noopener">test_demo_site.py</a> covers multiple actions. (Runs with <code>pytest</code>):</p>
 
 ```zsh
 pytest test_demo_site.py
 ```
 
 <p align="left"><a href="https://seleniumbase.io/demo_page" target="_blank" rel="noopener"><img src="https://seleniumbase.github.io/cdn/gif/demo_page_5.gif" width="500" style="max-width: 100% !important; height: auto !important;" alt="SeleniumBase Example" /></a></p>
-
-> Easy to type, click, select, toggle, drag & drop, and more.
-
---------
-
-📚 For more scripts, see the <a href="https://github.com/seleniumbase/SeleniumBase/blob/master/examples/ReadMe.md">SeleniumBase/examples/</a> folder.
-
-<p align="left"><a href="https://github.com/seleniumbase/SeleniumBase/tree/master/examples" target="_blank" rel="noopener"><img src="https://seleniumbase.github.io/cdn/gif/google_search_2.gif" alt="SeleniumBase Google Search" title="SeleniumBase Google Search" width="480" /></a></p>
 
 --------
 
