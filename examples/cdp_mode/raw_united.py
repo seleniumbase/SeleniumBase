@@ -1,7 +1,6 @@
 from seleniumbase import SB
 
-with SB(uc=True, test=True, locale="en", ad_block=True) as sb:
-    sb.activate_cdp_mode()
+with SB(uc=True, epb=True) as sb:
     sb.goto("https://www.united.com/en/us")
     sb.sleep(3.5)
     origin_input = 'input[placeholder="Origin"]'

@@ -10,7 +10,7 @@ required_text = "Catan"
 sb.type("input#search", search)
 sb.sleep(0.5)
 sb.click('button[aria-label="search"]')
-sb.sleep(2.5)
+sb.sleep(3)
 print('*** Target Search for "%s":' % search)
 print('    (Results must contain "%s".)' % required_text)
 unique_item_text = []
@@ -24,7 +24,7 @@ for item in items:
             unique_item_text.append(description.text)
             print("* " + description.text)
             price = item.query_selector(
-                '[style*="weight: 700;"], [data-test="current-price"]'
+                'span[class*="headlineSm"], [data-test="current-price"]'
             )
             if price:
                 print("  (" + price.text + ")")

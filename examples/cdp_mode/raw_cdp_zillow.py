@@ -4,7 +4,7 @@ sb = sb_cdp.Chrome(use_chromium=True, ad_block=True)
 sb.goto("https://www.zillow.com/")
 sb.sleep(2)
 search = "Bar Harbor ME homes on the waterfront"
-sb.type('input[aria-label="Search"]', search)
+sb.type('input[enterkeyhint="search"]', search)
 sb.sleep(1)
 sb.click('button[type="submit"]')
 sb.sleep(2)
