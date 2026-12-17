@@ -15,8 +15,8 @@
 ### 🎞️ <b translate="no">CDP Mode</b> on YouTube:
 
 
-<!-- YouTube View --><a href="https://www.youtube.com/watch?v=R9HNsnbYh8o" target="_blank" rel="noopener"><img src="https://github.com/user-attachments/assets/9d04fa89-44b0-4077-96d1-5b84f5a2e5fe" title="SeleniumBase on YouTube" width="420" /></a>
-<p>(<b><a href="https://www.youtube.com/watch?v=R9HNsnbYh8o" target="_blank" rel="noopener">Watch "Undetectable Automation: 5th Edition" on YouTube! ▶️</a></b>)</p>
+<!-- YouTube View --><a href="https://www.youtube.com/watch?v=R9HNsnbYh8o" target="_blank" rel="noopener"><img src="https://github.com/user-attachments/assets/9d04fa89-44b0-4077-96d1-5b84f5a2e5fe" title="SeleniumBase on YouTube" width="400" /></a>
+<p>(<b><a href="https://www.youtube.com/watch?v=R9HNsnbYh8o" target="_blank" rel="noopener">"Undetectable Automation: 5th Edition" on YouTube ▶️</a></b>)</p>
 
 ----
 
@@ -125,16 +125,21 @@ That disconnects WebDriver from Chrome (which prevents detection), and gives you
 ```python
 from seleniumbase import SB
 
-with SB(uc=True, test=True, guest=True) as sb:
+with SB(uc=True, test=True, incognito=True) as sb:
     sb.activate_cdp_mode()
-    sb.goto("www.planetminecraft.com/account/sign_in")
-    sb.solve_captcha()
-    # "LOG IN" is enabled when the CAPTCHA is bypassed
-    sb.wait_for_element_absent("input[disabled]")
-    sb.sleep(2)
+    sb.goto("https://www.planetminecraft.com/account")
+    sb.assert_element('input[name="login"]')
+    sb.assert_text("Sign in to Planet Minecraft")
+    sb.type('input[name="email"]', "test@example.com")
+    sb.type('input[name="password"]', "Fake_Password")
+    sb.click("input#autologin")  # Unchecks checkbox
+    if sb.is_element_visible("input[disabled]"):
+        sb.solve_captcha()  # Enables input button
+    sb.assert_element_absent("input[disabled]")
+    sb.sleep(1.5)
 ```
 
-<img src="https://seleniumbase.github.io/other/pmc_captcha_2.png" width="570" style="max-width: 100% !important; height: auto !important;" alt="Cloudflare Turnstile bypassed successfully" />
+<img src="https://seleniumbase.github.io/other/pmc_captcha_5.png" width="410" style="max-width: 100% !important; height: auto !important;" alt="Cloudflare Turnstile bypassed successfully" />
 
 To use a WebDriver-only method from UC Mode when WebDriver is disconnected, call:
 
