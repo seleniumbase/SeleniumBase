@@ -175,7 +175,7 @@ setup(
         'websockets~=16.1.1;python_version=="3.10"',
         'websockets>=17.4;python_version>="3.11"',
         'filelock==4.1.0;python_version=="3.10"',
-        'filelock>=4.5.1;python_version>="3.11"',
+        'filelock>=4.6.1;python_version>="3.11"',
         'fasteners>=0.20',
         'mycdp>=1.4.2',
         'pynose>=1.5.6',
@@ -188,14 +188,14 @@ setup(
         'parse-type>=0.6.6',
         'colorama>=0.4.6',
         'psutil>=7.2.2',
-        'pyyaml>=6.0.4',
+        'pyyaml>=6.0.5',
         'pygments>=2.20.1',
         'pyreadline3>=3.5.4;platform_system=="Windows"',
         'tabcompleter>=1.4.1',
         'pdbp>=1.9.0',
         'idna>=3.22',
         'charset-normalizer>=3.5.3,<4',
-        'urllib3>=2.8.0,<3',
+        'urllib3>=2.8.1,<3',
         'requests~=2.34.2',
         'sniffio==1.3.1',
         'h11==0.16.0',
@@ -223,11 +223,11 @@ setup(
         'parameterized==0.9.0',
         'behave==1.2.6',  # Newer ones had issues
         'soupsieve~=2.10.0;python_version<"3.11.5"',
-        'soupsieve~=4.1.4;python_version>="3.11.5"',
+        'soupsieve~=4.1.5;python_version>="3.11.5"',
         'beautifulsoup4~=4.15.0',
         'python-xlib==0.33;platform_system=="Linux"',
         'PyAutoGUI>=0.9.54;platform_system=="Linux"',
-        'markdown-it-py==4.3.0',
+        'markdown-it-py>=4.4.0,<5',
         'mdurl==0.1.2',
         'rich>=15.0.0,<16',
     ],
@@ -310,7 +310,7 @@ setup(
         # pip install -e .[uv]
         # (For the MCP integration and more.)
         "uv": [
-            "uv>=0.13.14"
+            "uv>=0.13.17"
         ],
     },
     packages=[
