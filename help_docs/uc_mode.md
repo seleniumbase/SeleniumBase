@@ -6,12 +6,7 @@
 
 > ### (For the successor to plain UC Mode, see **[CDP Mode 🐙](https://github.com/seleniumbase/SeleniumBase/blob/master/examples/cdp_mode/ReadMe.md)**)
 
----
-
-<!-- YouTube View --><a href="https://www.youtube.com/watch?v=5dMFI3e85ig" target="_blank" rel="noopener"><img src="http://img.youtube.com/vi/5dMFI3e85ig/0.jpg" title="SeleniumBase on YouTube" width="296" /></a>
-<p>(<b><a href="https://www.youtube.com/watch?v=5dMFI3e85ig">1st UC Mode tutorial on YouTube ▶️</a></b>)</p>
-
-More "Undetectable Automation": <b><a href="https://www.youtube.com/watch?v=2pTpBtaE7SQ" target="_blank" rel="noopener">2nd ▶️</a> - <a href="https://www.youtube.com/watch?v=-EpZlhGWo9k" target="_blank" rel="noopener">3rd ▶️</a> - <a href="https://www.youtube.com/watch?v=Mr90iQmNsKM" target="_blank" rel="noopener">4th ▶️</a> - <a href="https://www.youtube.com/watch?v=R9HNsnbYh8o" target="_blank" rel="noopener">5th ▶️</a></b>
+YouTube video series: <b><a href="https://www.youtube.com/watch?v=5dMFI3e85ig" target="_blank" rel="noopener">1st ▶️</a> - <a href="https://www.youtube.com/watch?v=2pTpBtaE7SQ" target="_blank" rel="noopener">2nd ▶️</a> - <a href="https://www.youtube.com/watch?v=-EpZlhGWo9k" target="_blank" rel="noopener">3rd ▶️</a> - <a href="https://www.youtube.com/watch?v=Mr90iQmNsKM" target="_blank" rel="noopener">4th ▶️</a> - <a href="https://www.youtube.com/watch?v=R9HNsnbYh8o" target="_blank" rel="noopener">5th ▶️</a></b>
 
 ----
 
