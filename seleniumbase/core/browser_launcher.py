@@ -1506,10 +1506,10 @@ def _uc_gui_click_captcha(
                     frame = ".spacer div:not([class])"
                 elif (
                     driver.is_element_present(
-                        '[data-testid*="challenge-"] div'
+                        '[data-testid*="challenge-"] div:not([class])'
                     )
                 ):
-                    frame = '[data-testid*="challenge-"] div'
+                    frame = '[data-testid*="challenge-"] div:not([class])'
                 elif driver.is_element_present(
                     "div#turnstile-widget div:not([class])"
                 ):
