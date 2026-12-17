@@ -4154,6 +4154,7 @@ class BaseCase(unittest.TestCase):
         enable_3d_apis=None,
         swiftshader=None,
         ad_block_on=None,
+        enable_popup_blocking=None,
         host_resolver_rules=None,
         block_images=None,
         do_not_track=None,
@@ -4216,6 +4217,7 @@ class BaseCase(unittest.TestCase):
         enable_3d_apis - the option to enable WebGL and 3D APIs (Chrome)
         swiftshader - the option to use Chrome's swiftshader (Chrome-only)
         ad_block_on - the option to block ads from loading (Chromium-only)
+        enable_popup_blocking - enable popup-blocking (Chromium-only)
         host_resolver_rules - Configure host-resolver-rules (Chromium-only)
         block_images - the option to block images from loading (Chrome)
         do_not_track - indicate that websites should not track you (Chrome)
@@ -4360,6 +4362,8 @@ class BaseCase(unittest.TestCase):
             swiftshader = self._swiftshader
         if ad_block_on is None:
             ad_block_on = self.ad_block_on
+        if enable_popup_blocking is None:
+            enable_popup_blocking = self.enable_popup_blocking
         if host_resolver_rules is None:
             host_resolver_rules = self.host_resolver_rules
         if block_images is None:
@@ -4465,6 +4469,7 @@ class BaseCase(unittest.TestCase):
             enable_3d_apis=enable_3d_apis,
             swiftshader=swiftshader,
             ad_block_on=ad_block_on,
+            enable_popup_blocking=enable_popup_blocking,
             host_resolver_rules=host_resolver_rules,
             block_images=block_images,
             do_not_track=do_not_track,
@@ -15886,6 +15891,7 @@ class BaseCase(unittest.TestCase):
             self.message_duration = sb_config.message_duration
             self.js_checking_on = sb_config.js_checking_on
             self.ad_block_on = sb_config.ad_block_on
+            self.enable_popup_blocking = sb_config.enable_popup_blocking
             self.host_resolver_rules = sb_config.host_resolver_rules
             self.block_images = sb_config.block_images
             self.do_not_track = sb_config.do_not_track
@@ -16322,6 +16328,7 @@ class BaseCase(unittest.TestCase):
                 enable_3d_apis=self.enable_3d_apis,
                 swiftshader=self._swiftshader,
                 ad_block_on=self.ad_block_on,
+                enable_popup_blocking=self.enable_popup_blocking,
                 host_resolver_rules=self.host_resolver_rules,
                 block_images=self.block_images,
                 do_not_track=self.do_not_track,

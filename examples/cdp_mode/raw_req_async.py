@@ -35,7 +35,9 @@ class RequestPausedTest():
         tab.add_handler(mycdp.fetch.RequestPaused, self.request_paused_handler)
         url = "https://gettyimages.com/photos/firefly-2003-nathan"
         await driver.get(url)
-        await asyncio.sleep(5)
+        await asyncio.sleep(2.6)
+        await tab.solve_captcha()
+        await asyncio.sleep(2.2)
         driver.quit()
 
 

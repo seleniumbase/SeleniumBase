@@ -28,4 +28,6 @@ with SB(uc=True, test=True, locale="en") as sb:
     sb.add_handler(mycdp.fetch.RequestPaused, request_paused_handler)
     url = "https://gettyimages.com/photos/firefly-2003-nathan"
     sb.goto(url)
+    sb.sleep(2)
+    sb.solve_captcha()
     sb.sleep(4)

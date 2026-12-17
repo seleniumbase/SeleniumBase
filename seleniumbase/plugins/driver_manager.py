@@ -103,6 +103,7 @@ def Driver(
     enable_3d_apis=None,  # Enable WebGL and 3D APIs.
     swiftshader=None,  # Chrome: --use-gl=angle / --use-angle=swiftshader-webgl
     ad_block_on=None,  # Block some types of display ads from loading.
+    enable_popup_blocking=None,  # E-P-B in UC Mode. Always on in other modes.
     host_resolver_rules=None,  # Set host-resolver-rules, comma-separated.
     block_images=None,  # Block images from loading during tests.
     do_not_track=None,  # Tell websites that you don't want to be tracked.
@@ -135,6 +136,7 @@ def Driver(
     ad_block=None,  # Shortcut / Duplicate of "ad_block_on".
     server=None,  # Shortcut / Duplicate of "servername".
     guest=None,  # Shortcut / Duplicate of "guest_mode".
+    epb=None,  # Shortcut / Duplicate of "enable_popup_blocking".
     pls=None,  # Shortcut / Duplicate of "page_load_strategy".
     cft=None,  # Use "Chrome for Testing"
     chs=None,  # Use "Chrome-Headless-Shell"
@@ -200,6 +202,7 @@ def Driver(
     enable_3d_apis (bool):  Enable WebGL and 3D APIs.
     swiftshader (bool):  Chrome: --use-gl=angle / --use-angle=swiftshader-webgl
     ad_block_on (bool):  Block some types of display ads from loading.
+    enable_popup_blocking (bool):  E-P-B in UC Mode. Always on in other modes.
     host_resolver_rules (str):  Set host-resolver-rules, comma-separated.
     block_images (bool):  Block images from loading during tests.
     do_not_track (bool):  Tell websites that you don't want to be tracked.
@@ -905,6 +908,17 @@ def Driver(
             ad_block_on = True
         else:
             ad_block_on = False
+    if epb is not None and enable_popup_blocking is None:
+        enable_popup_blocking = epb
+    if enable_popup_blocking is None:
+        if (
+            "--enable-popup-blocking" in sys_argv
+            or "--enable_popup_blocking" in sys_argv
+            or "--epb" in sys_argv
+        ):
+            enable_popup_blocking = True
+        else:
+            enable_popup_blocking = False
     if host_resolver_rules is None:
         if '--host-resolver-rules="' in arg_join:
             host_resolver_rules = (
@@ -983,6 +997,7 @@ def Driver(
         enable_3d_apis=enable_3d_apis,
         swiftshader=swiftshader,
         ad_block_on=ad_block_on,
+        enable_popup_blocking=enable_popup_blocking,
         host_resolver_rules=host_resolver_rules,
         block_images=block_images,
         do_not_track=do_not_track,

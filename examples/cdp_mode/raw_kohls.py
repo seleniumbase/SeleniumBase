@@ -9,7 +9,7 @@ with SB(uc=True, test=True, locale="en") as sb:
     url = "https://www.kohls.com/search.jsp%s" % q
     sb.activate_cdp_mode(ad_block=True)
     sb.goto(url)
-    sb.sleep(5)
+    sb.sleep(4.2)
     item_selector = 'div[data-testid*="wallet-wrapper"]'
     if not sb.is_element_present(item_selector):
         item_selector = "li.products_grid"
@@ -19,6 +19,8 @@ with SB(uc=True, test=True, locale="en") as sb:
     sb.remove_elements("#tce-sticky-wrapper")
     sb.remove_elements("li.sponsored-product")
     sb.remove_elements("#tce-dec-ces-3-banner")
+    sb.click_if_visible('button[data-offer-action="collapse"]')
+    sb.sleep(0.5)
     print('*** Kohls Search for "%s":' % search)
     print('    (Results must contain "%s" and "%s".)' % (req_1, req_2))
     title_selector = "div.prod_nameBlock p"

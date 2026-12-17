@@ -22,5 +22,5 @@ with SB(uc=True, test=True) as sb:
     sb.goto(url)
     sb.assert_element("#download-the-app-container")
     sb.assert_text("Roblox for Android")
-    sb.highlight('span:contains("Roblox for Android")', loops=8)
-    sb.highlight('span:contains("Continue in App")', loops=8)
+    sb.cdp.highlight('span:contains("Roblox for Android")')
+    sb.cdp.highlight('span:contains("Continue in App")')

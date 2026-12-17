@@ -27,7 +27,7 @@ with SB(uc=True, guest=True, test=True) as sb:
     sb.sleep(0.6)
     sb.click_if_visible('#modalBackground [aria-label="Close"]')
     sb.sleep(1.2)
-    summary = '[class*="ReviewSummary"]'
+    summary = "#overview"
     print("\nReview Summary:\n\n%s" % sb.get_text(summary))
     folder = "images_exported"
     file_name = "thundering_brook_falls.png"

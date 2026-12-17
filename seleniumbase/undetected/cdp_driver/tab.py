@@ -1749,8 +1749,10 @@ class Tab(Connection):
             selector = '[class*=spacer] + div div'
         elif await self.is_element_present(".spacer div:not([class])"):
             selector = ".spacer div:not([class])"
-        elif await self.is_element_present('[data-testid*="challenge-"] div'):
-            selector = '[data-testid*="challenge-"] div'
+        elif await self.is_element_present(
+            '[data-testid*="challenge-"] div:not([class])'
+        ):
+            selector = '[data-testid*="challenge-"] div:not([class])'
         elif await self.is_element_present(
             "div#turnstile-widget div:not([class])"
         ):

@@ -14,5 +14,6 @@ with SB(uc=True, test=True) as sb:
     sb.sleep(1)
     sb.click('button[onclick="jsPrompt()"]')
     sb.sleep(1)
-    sb.uc_gui_write("Here is my prompt answer\n")
+    sb.uc_gui_write("here is my prompt answer")
+    sb.uc_gui_press_key("\n")
     sb.sleep(1)

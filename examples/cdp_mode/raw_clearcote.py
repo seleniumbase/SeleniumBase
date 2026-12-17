@@ -1,6 +1,6 @@
 from seleniumbase import SB
 
-with SB(uc=True, test=True) as sb:
+with SB(uc=True, test=True, epb=True) as sb:
     sb.activate_cdp_mode()
     sb.goto("https://www.clearcotelabs.com/audit")
     sb.click('button[aria-label="Marker 1"]')

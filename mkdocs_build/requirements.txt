@@ -2,15 +2,15 @@
 # For docs generation, you'll need Python 3.11 or newer
 
 regex>=2026.12.10
-platformdirs>=4.14.10
-nab>=0.0.32
-backrefs>=8.3.1
-pymdown-extensions>=13.1.2
+platformdirs>=4.15.1
+nab>=0.0.34
+backrefs>=8.3.2
+pymdown-extensions>=14.0
 python-dateutil>=4.0.0
 click>=8.5.1
 tzdata>=2026.5
 Markdown>=3.11.4
-pipdeptree==4.2.20
+pipdeptree==4.2.23
 ghp-import==2.1.0
 watchdog==7.1.1
 cairocffi==1.7.1

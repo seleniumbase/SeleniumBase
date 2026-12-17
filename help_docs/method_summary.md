@@ -223,6 +223,7 @@ self.get_new_driver(
     enable_3d_apis=None,
     swiftshader=None,
     ad_block_on=None,
+    enable_popup_blocking=None,
     host_resolver_rules=None,
     block_images=None,
     do_not_track=None,

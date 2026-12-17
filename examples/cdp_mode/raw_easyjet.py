@@ -10,11 +10,13 @@ with SB(uc=True, test=True, locale="en", ad_block=True) as sb:
     sb.click(input_from)
     sb.sleep(1)
     sb.clear(input_from)
-    sb.press_keys(input_from, "London Gatwick")
+    origin = "London Gatwick"
+    destination = "Paris"
+    sb.press_keys(input_from, origin)
     sb.sleep(1)
     sb.click('span[data-testid="airport-name"]')
     sb.sleep(1)
-    sb.press_keys('input[name="to"]', "Paris")
+    sb.press_keys('input[name="to"]', destination)
     sb.sleep(1)
     sb.click('span[data-testid="airport-name"]')
     sb.sleep(1)
@@ -34,6 +36,7 @@ with SB(uc=True, test=True, locale="en", ad_block=True) as sb:
             break
     sb.click_if_visible("button#ensCloseBanner")
     days = sb.find_elements('div[class*="FlightGridLayout_column"]')
+    print(f"EasyJet flights from {origin} to {destination}:")
     for day in days:
         if not day.text.strip():
             continue
