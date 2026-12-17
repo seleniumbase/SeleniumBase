@@ -6,7 +6,7 @@ with SB(uc=True, test=True, use_chromium=True) as sb:
     sb.press_keys('[name="q"]', "SeleniumBase GitHub Page")
     sb.sleep(0.5)
     sb.press_keys('[name="q"]', "\n")
-    sb.sleep(1)
+    sb.sleep(2)
     sb.click_if_visible('h3:contains("seleniumbase/SeleniumBase")')
     sb.sleep(1)
     print(sb.get_page_title())
