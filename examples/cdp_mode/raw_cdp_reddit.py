@@ -4,7 +4,7 @@ from seleniumbase import sb_cdp
 search = "Reddit Scraping"
 sb = sb_cdp.Chrome(use_chromium=True)
 sb.goto("https://www.reddit.com/r/webscraping/")
-sb.solve_captcha()  # Might not be needed
+sb.solve_captcha()
 sb.click("faceplate-search-input")
 sb.press_keys("html", search + "\n")
 sb.sleep(2.5)

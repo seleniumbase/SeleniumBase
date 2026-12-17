@@ -6,7 +6,7 @@ async def main():
     search = "Reddit Scraping"
     driver = await cdp_driver.start_async(use_chromium=True)
     page = await driver.get("https://www.reddit.com/r/webscraping/")
-    await page.solve_captcha()  # Might not be needed
+    await page.solve_captcha()
     element = await page.find("faceplate-search-input")
     await element.mouse_click_async()
     await page.type("html", search + "\n")
