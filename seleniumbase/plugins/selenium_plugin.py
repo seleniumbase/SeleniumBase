@@ -68,6 +68,7 @@ class SeleniumBrowser(Plugin):
     --message-duration=SECONDS  (The time length for Messenger alerts.)
     --check-js  (Check for JavaScript errors after page loads.)
     --ad-block  (Block some types of display ads from loading.)
+    --enable-popup-blocking  (E-P-B in UC Mode. Always on in other modes.)
     --host-resolver-rules=RULES  (Set host-resolver-rules, comma-separated.)
     --block-images  (Block images from loading during tests.)
     --do-not-track  (Indicate to websites that you don't want to be tracked.)
@@ -665,6 +666,16 @@ class SeleniumBrowser(Plugin):
             default=False,
             help="""Using this makes WebDriver block display ads
                     that are defined in ad_block_list.AD_BLOCK_LIST.""",
+        )
+        parser.addoption(
+            "--enable_popup_blocking",
+            "--enable-popup-blocking",
+            "--epb",
+            action="store_true",
+            dest="enable_popup_blocking",
+            default=False,
+            help="""Using this enables popup-blocking in UC Mode.
+                    This option is always enabled in other modes.""",
         )
         parser.addoption(
             "--host_resolver_rules",
@@ -1399,6 +1410,7 @@ class SeleniumBrowser(Plugin):
         test.test.message_duration = self.options.message_duration
         test.test.js_checking_on = self.options.js_checking_on
         test.test.ad_block_on = self.options.ad_block_on
+        test.test.enable_popup_blocking = self.options.enable_popup_blocking
         test.test.host_resolver_rules = self.options.host_resolver_rules
         test.test.block_images = self.options.block_images
         test.test.do_not_track = self.options.do_not_track

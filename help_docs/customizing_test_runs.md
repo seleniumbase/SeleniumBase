@@ -196,6 +196,7 @@ pytest my_first_test.py --settings-file=custom_settings.py
 --message-duration=SECONDS  # (The time length for Messenger alerts.)
 --check-js  # (Check for JavaScript errors after page loads.)
 --ad-block  # (Block some types of display ads from loading.)
+--enable-popup-blocking  # (E-P-B in UC Mode. Always on in other modes.)
 --host-resolver-rules=RULES  # (Set host-resolver-rules, comma-separated.)
 --block-images  # (Block images from loading during tests.)
 --do-not-track  # (Indicate to websites that you don't want to be tracked.)
@@ -687,6 +688,7 @@ remote_debug=None  # Enable Chrome's Debugger on "http://localhost:9222".
 enable_3d_apis=None  # Enable WebGL and 3D APIs.
 swiftshader=None  # Chrome: --use-gl=angle / --use-angle=swiftshader-webgl
 ad_block_on=None  # Block some types of display ads from loading.
+enable_popup_blocking=None  # E-P-B in UC Mode. Always on in other modes.
 host_resolver_rules=None  # Set host-resolver-rules, comma-separated.
 block_images=None  # Block images from loading during tests.
 do_not_track=None  # Tell websites that you don't want to be tracked.
@@ -800,6 +802,7 @@ remote_debug=None  # Enable Chrome's Debugger on "http://localhost:9222".
 enable_3d_apis=None  # Enable WebGL and 3D APIs.
 swiftshader=None  # Chrome: --use-gl=angle / --use-angle=swiftshader-webgl
 ad_block_on=None  # Block some types of display ads from loading.
+enable_popup_blocking=None  # E-P-B in UC Mode. Always on in other modes.
 host_resolver_rules=None  # Set host-resolver-rules, comma-separated.
 block_images=None  # Block images from loading during tests.
 do_not_track=None  # Tell websites that you don't want to be tracked.

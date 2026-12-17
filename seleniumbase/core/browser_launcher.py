@@ -2360,6 +2360,7 @@ def _set_chrome_options(
     enable_3d_apis,
     swiftshader,
     ad_block_on,
+    enable_popup_blocking,
     host_resolver_rules,
     block_images,
     do_not_track,
@@ -2876,9 +2877,12 @@ def _set_chrome_options(
         chrome_options.add_argument("--enable-privacy-sandbox-ads-apis")
         chrome_options.add_argument("--disable-auto-reload")
         chrome_options.add_argument("--disable-background-timer-throttling")
-        # Prevent new tabs opened by Selenium from being blocked:
-        # UC Mode needs this for driver.get(url) and uc_special_open_if_cf()
-        chrome_options.add_argument("--disable-popup-blocking")
+        if not enable_popup_blocking:
+            # Prevent new tabs opened by Selenium from being blocked:
+            # UC Mode needs this for driver.get() and uc_special_open_if_cf().
+            # If not using any of those, then set enable_popup_blocking to True
+            # to bypass this option for better stealth.
+            chrome_options.add_argument("--disable-popup-blocking")
         # Skip remaining options that trigger anti-bot services
         return chrome_options
     chrome_options.add_argument("--log-level=3")
@@ -3106,6 +3110,7 @@ def get_driver(
     enable_3d_apis=False,
     swiftshader=False,
     ad_block_on=False,
+    enable_popup_blocking=None,
     host_resolver_rules=None,
     block_images=False,
     do_not_track=False,
@@ -3588,6 +3593,7 @@ def get_driver(
             enable_3d_apis,
             swiftshader,
             ad_block_on,
+            enable_popup_blocking,
             host_resolver_rules,
             block_images,
             do_not_track,
@@ -3646,6 +3652,7 @@ def get_driver(
             enable_3d_apis,
             swiftshader,
             ad_block_on,
+            enable_popup_blocking,
             host_resolver_rules,
             block_images,
             do_not_track,
@@ -3708,6 +3715,7 @@ def get_remote_driver(
     enable_3d_apis,
     swiftshader,
     ad_block_on,
+    enable_popup_blocking,
     host_resolver_rules,
     block_images,
     do_not_track,
@@ -3824,6 +3832,7 @@ def get_remote_driver(
             enable_3d_apis,
             swiftshader,
             ad_block_on,
+            enable_popup_blocking,
             host_resolver_rules,
             block_images,
             do_not_track,
@@ -4003,6 +4012,7 @@ def get_remote_driver(
             enable_3d_apis,
             swiftshader,
             ad_block_on,
+            enable_popup_blocking,
             host_resolver_rules,
             block_images,
             do_not_track,
@@ -4127,6 +4137,7 @@ def get_local_driver(
     enable_3d_apis,
     swiftshader,
     ad_block_on,
+    enable_popup_blocking,
     host_resolver_rules,
     block_images,
     do_not_track,
@@ -5044,6 +5055,7 @@ def get_local_driver(
                 enable_3d_apis,
                 swiftshader,
                 ad_block_on,
+                enable_popup_blocking,
                 host_resolver_rules,
                 block_images,
                 do_not_track,
@@ -5630,6 +5642,7 @@ def get_local_driver(
                                         enable_3d_apis,
                                         swiftshader,
                                         None,  # ad_block_on
+                                        None,  # enable_popup_blocking
                                         None,  # host_resolver_rules
                                         block_images,
                                         do_not_track,
@@ -5885,6 +5898,7 @@ def get_local_driver(
                         enable_3d_apis,
                         swiftshader,
                         None,  # ad_block_on
+                        None,  # enable_popup_blocking
                         None,  # host_resolver_rules
                         block_images,
                         do_not_track,

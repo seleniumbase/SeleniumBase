@@ -90,6 +90,7 @@ def pytest_addoption(parser):
     --message-duration=SECONDS  (The time length for Messenger alerts.)
     --check-js  (Check for JavaScript errors after page loads.)
     --ad-block  (Block some types of display ads from loading.)
+    --enable-popup-blocking  (E-P-B in UC Mode. Always on in other modes.)
     --host-resolver-rules=RULES  (Set host-resolver-rules, comma-separated.)
     --block-images  (Block images from loading during tests.)
     --do-not-track  (Indicate to websites that you don't want to be tracked.)
@@ -944,6 +945,16 @@ def pytest_addoption(parser):
         default=False,
         help="""Using this makes WebDriver block display ads
                 that are defined in ad_block_list.AD_BLOCK_LIST.""",
+    )
+    parser.addoption(
+        "--enable_popup_blocking",
+        "--enable-popup-blocking",
+        "--epb",
+        action="store_true",
+        dest="enable_popup_blocking",
+        default=False,
+        help="""Using this enables popup-blocking in UC Mode.
+                This option is always enabled in other modes.""",
     )
     parser.addoption(
         "--host_resolver_rules",
@@ -1832,6 +1843,7 @@ def pytest_configure(config):
     sb_config.message_duration = config.getoption("message_duration")
     sb_config.js_checking_on = config.getoption("js_checking_on")
     sb_config.ad_block_on = config.getoption("ad_block_on")
+    sb_config.enable_popup_blocking = config.getoption("enable_popup_blocking")
     sb_config.host_resolver_rules = config.getoption("host_resolver_rules")
     sb_config.block_images = config.getoption("block_images")
     sb_config.do_not_track = config.getoption("do_not_track")

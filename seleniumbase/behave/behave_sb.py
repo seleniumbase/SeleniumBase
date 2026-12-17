@@ -80,6 +80,7 @@ behave -D agent="User Agent String" -D demo
 -D disable-ws  (Disable Web Security on Chromium-based browsers.)
 -D enable-ws  (Enable Web Security on Chromium-based browsers.)
 -D enable-sync  (Enable "Chrome Sync".)
+-D enable-popup-blocking  (E-P-B in UC Mode. Always enabled in other modes)
 -D uc | -D undetected  (Use undetected-chromedriver to evade bot-detection)
 -D uc-cdp-events  (Capture CDP events when running in "-D undetected" mode)
 -D log-cdp  ("goog:loggingPrefs", {"performance": "ALL", "browser": "ALL"})
@@ -245,6 +246,7 @@ def get_configured_sb(context):
     sb.proxy_bypass_list = None
     sb.proxy_pac_url = None
     sb.multi_proxy = False
+    sb.enable_popup_blocking = False
     sb.host_resolver_rules = None
     sb.enable_3d_apis = False
     sb.swiftshader = False
@@ -843,6 +845,12 @@ def get_configured_sb(context):
         # Handle: -D multi-proxy / multi_proxy
         if low_key in ["multi-proxy", "multi_proxy"]:
             sb.multi_proxy = True
+            continue
+        # Handle: -D enable-popup-blocking / enable_popup_blocking / epb
+        if low_key in [
+            "enable-popup-blocking", "enable_popup_blocking", "epb"
+        ]:
+            sb.enable_popup_blocking = True
             continue
         # Handle: -D host-resolver-rules=RULES / host_resolver_rules=RULES
         if low_key in ["host-resolver-rules", "host_resolver_rules"]:

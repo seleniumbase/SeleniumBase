@@ -68,6 +68,7 @@ def SB(
     enable_3d_apis=None,  # Enable WebGL and 3D APIs.
     swiftshader=None,  # Chrome: --use-gl=angle / --use-angle=swiftshader-webgl
     ad_block_on=None,  # Block some types of display ads from loading.
+    enable_popup_blocking=None,  # E-P-B in UC Mode. Always on in other modes.
     host_resolver_rules=None,  # Set host-resolver-rules, comma-separated.
     block_images=None,  # Block images from loading during tests.
     do_not_track=None,  # Tell websites that you don't want to be tracked.
@@ -119,6 +120,7 @@ def SB(
     ad_block=None,  # Shortcut / Duplicate of "ad_block_on".
     server=None,  # Shortcut / Duplicate of "servername".
     guest=None,  # Shortcut / Duplicate of "guest_mode".
+    epb=None,  # Shortcut / Duplicate of "enable_popup_blocking".
     pls=None,  # Shortcut / Duplicate of "page_load_strategy".
     sjw=None,  # Shortcut / Duplicate of "skip_js_waits".
     wfa=None,  # Shortcut / Duplicate of "wait_for_angularjs".
@@ -196,6 +198,7 @@ def SB(
     enable_3d_apis (bool):  Enable WebGL and 3D APIs.
     swiftshader (bool):  Chrome: --use-gl=angle / --use-angle=swiftshader-webgl
     ad_block_on (bool):  Block some types of display ads from loading.
+    enable_popup_blocking (bool):  E-P-B in UC Mode. Always on in other modes.
     host_resolver_rules (str):  Set host-resolver-rules, comma-separated.
     block_images (bool):  Block images from loading during tests.
     do_not_track (bool):  Tell websites that you don't want to be tracked.
@@ -247,6 +250,7 @@ def SB(
     ad_block (bool):  Shortcut / Duplicate of "ad_block_on".
     server (str):  Shortcut / Duplicate of "servername".
     guest (bool):  Shortcut / Duplicate of "guest_mode".
+    epb (bool):  Shortcut / Duplicate of "enable_popup_blocking".
     pls (str):  Shortcut / Duplicate of "page_load_strategy".
     sjw (bool):  Shortcut / Duplicate of "skip_js_waits".
     wfa (bool):  Shortcut / Duplicate of "wait_for_angularjs".
@@ -1086,6 +1090,17 @@ def SB(
             ad_block_on = True
         else:
             ad_block_on = False
+    if epb is not None and enable_popup_blocking is None:
+        enable_popup_blocking = epb
+    if enable_popup_blocking is None:
+        if (
+            "--enable-popup-blocking" in sys_argv
+            or "--enable_popup_blocking" in sys_argv
+            or "--epb" in sys_argv
+        ):
+            enable_popup_blocking = True
+        else:
+            enable_popup_blocking = False
     if host_resolver_rules is None:
         if '--host-resolver-rules="' in arg_join:
             host_resolver_rules = (
@@ -1227,6 +1242,7 @@ def SB(
     sb_config.dashboard = False
     sb_config._dashboard_initialized = False
     sb_config.message_duration = message_duration
+    sb_config.enable_popup_blocking = enable_popup_blocking
     sb_config.host_resolver_rules = host_resolver_rules
     sb_config.block_images = block_images
     sb_config.do_not_track = do_not_track
@@ -1340,6 +1356,7 @@ def SB(
     sb.dashboard = sb_config.dashboard
     sb._dash_initialized = sb_config._dashboard_initialized
     sb.message_duration = sb_config.message_duration
+    sb.enable_popup_blocking = sb_config.enable_popup_blocking
     sb.host_resolver_rules = sb_config.host_resolver_rules
     sb.block_images = sb_config.block_images
     sb.do_not_track = sb_config.do_not_track
