@@ -95,24 +95,24 @@ sb.quit()
 
 --------
 
-📝 Here's <a href="https://github.com/seleniumbase/SeleniumBase/blob/master/examples/cdp_mode/raw_cdp_apivoid.py">another example</a> of <b><code>sb_cdp</code></b>:<br />(It bypasses a bot-detection challenge)
+📝 Here's <a href="https://github.com/seleniumbase/SeleniumBase/blob/master/examples/cdp_mode/raw_cdp_device_scan.py">another example</a> of <b><code>sb_cdp</code></b>:<br />(It bypasses a bot-detection challenge)
 
 ```python
 from seleniumbase import sb_cdp
 
 sb = sb_cdp.Chrome()
-sb.goto("https://www.apivoid.com/tools/bot-detection-test/")
-print("Risk Score:", sb.get_numeric_text("#scoreNum"))
+sb.goto("https://deviceandbrowserinfo.com/are_you_a_bot")
+sb.wait_for_text("You are", "#resultsBotTest", timeout=12)
+print("Status:", sb.get_text("#resultsBotTest"))
 if sb.headed:
-    sb.scroll_into_view("#scoreNum")
     sb.sleep(2)  # Slow down for the live demo
-sb.save_screenshot("./downloaded_files/apivoid.png")
-sb.save_as_pdf("./downloaded_files/pdf_apivoid.pdf")
+sb.save_screenshot("./downloaded_files/device_scan.png")
+sb.save_as_pdf("./downloaded_files/pdf_device_scan.pdf")
 ```
 
 <p align="center">
-<img src="https://seleniumbase.github.io/other/apivoid.png" width="520" style="max-width: 100% !important; height: auto !important;" alt="All Sannysoft tests passed successfully" />
-<br /><em>(All APIVoid bot-detection tests passed successfully)</em>
+<img src="https://seleniumbase.github.io/other/device_scan.png" width="520" style="max-width: 100% !important; height: auto !important;" alt='"You are human!" All tests passed successfully.' />
+<br /><em>("You are human!" All tests passed successfully.)</em>
 </p>
 
 --------
