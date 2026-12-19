@@ -12,7 +12,6 @@ loop.run_until_complete(
     )
 )
 sb.goto("https://gitlab.com/users/sign_in")
-sb.sleep(2)
 sb.solve_captcha()
 # (The rest is for testing and demo purposes)
 sb.assert_text("Username", '[for="user_login"]', timeout=3)

@@ -21,7 +21,6 @@ sb.assert_element_not_visible("input[disabled]")
 sb.sleep(1)
 
 sb.goto("https://gitlab.com/users/sign_in")
-sb.sleep(2)
 sb.solve_captcha()
 sb.highlight('h1:contains("GitLab")')
 sb.highlight('button:contains("Sign in")')
