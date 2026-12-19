@@ -725,7 +725,7 @@ def uc_open_with_cdp_mode(driver, url=None, **kwargs):
             mobile=getattr(sb_config, "_cdp_mobile_mode", None),
         )
     )
-    loop.run_until_complete(driver.cdp_base.wait(0))
+    loop.run_until_complete(driver.cdp_base.wait(0.02))
 
     gui_lock = FileLock(constants.MultiBrowser.PYAUTOGUILOCK)
 
@@ -763,7 +763,9 @@ def uc_open_with_cdp_mode(driver, url=None, **kwargs):
                     )
                 loop.run_until_complete(page_tab.activate())
 
+    loop.run_until_complete(driver.cdp_base.wait(0.02))
     loop.run_until_complete(driver.cdp_base.update_targets())
+    loop.run_until_complete(driver.cdp_base.wait(0.02))
     page = loop.run_until_complete(
         driver.cdp_base.get(url, **kwargs)
     )
