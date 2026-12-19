@@ -59,14 +59,15 @@ sbase install [DRIVER] [OPTIONS]
 sbase get chromedriver
 sbase get geckodriver
 sbase get edgedriver
-sbase get chromedriver 159
-sbase get chromedriver 159.0.8154.59
+sbase get chromedriver 157
+sbase get chromedriver 157.0.8103.78
 sbase get chromedriver stable
 sbase get chromedriver beta
 sbase get chromedriver -p
 sbase get chromium
-sbase get chromium --revision=1639046
-sbase get cft 159
+sbase get chromium --revision=1710784
+sbase get chromium --latest
+sbase get cft 157
 sbase get chs
 ```
 

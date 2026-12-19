@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
 from seleniumbase import sb_cdp
 
-sb = sb_cdp.Chrome(guest=True)
+sb = sb_cdp.Chrome()
 endpoint_url = sb.get_endpoint_url()
 sb.goto("https://deviceandbrowserinfo.com/are_you_a_bot")
 sb.wait_for_text("You are", "#resultsBotTest", timeout=12)

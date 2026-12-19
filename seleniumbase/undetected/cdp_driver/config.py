@@ -20,7 +20,6 @@ __all__ = [
     "Config",
     "find_chrome_executable",
     "temp_profile_dir",
-    "is_root",
     "is_posix",
     "PathLike",
 ]
@@ -214,11 +213,6 @@ class Config:
         self.extension_dir = extension_dir
         self.user_agent = user_agent
         self._extensions = []
-        # When using posix-ish operating system and running as root,
-        # you must use no_sandbox=True
-        if is_posix and is_root() and sandbox:
-            logger.info("Detected root usage, auto-disabling sandbox mode.")
-            self.sandbox = False
         self.autodiscover_targets = True
         self.lang = lang
         # Other keyword args will be accessible by attribute
@@ -370,7 +364,7 @@ class Config:
             args.append("--incognito")
         if self.guest:
             args.append("--guest")
-        if not self.sandbox:
+        if IS_LINUX or not self.sandbox:
             args.append("--no-sandbox")
         if self.host:
             args.append("--remote-debugging-host=%s" % self.host)
@@ -412,20 +406,6 @@ class Config:
                 continue
             s += f"\n\t{k} = {v}"
         return s
-
-
-def is_root():
-    """
-    Helper function to determine if the user is trying to launch chrome
-    under linux as root, which needs some alternative handling.
-    """
-    import ctypes
-    import os
-
-    try:
-        return os.getuid() == 0
-    except AttributeError:
-        return ctypes.windll.shell32.IsUserAnAdmin() != 0
 
 
 def get_default_preferences(lang=None, proxy=None):

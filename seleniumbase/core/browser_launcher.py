@@ -725,7 +725,7 @@ def uc_open_with_cdp_mode(driver, url=None, **kwargs):
             mobile=getattr(sb_config, "_cdp_mobile_mode", None),
         )
     )
-    loop.run_until_complete(driver.cdp_base.wait(0))
+    loop.run_until_complete(driver.cdp_base.wait(0.02))
 
     gui_lock = FileLock(constants.MultiBrowser.PYAUTOGUILOCK)
 
@@ -763,7 +763,9 @@ def uc_open_with_cdp_mode(driver, url=None, **kwargs):
                     )
                 loop.run_until_complete(page_tab.activate())
 
+    loop.run_until_complete(driver.cdp_base.wait(0.02))
     loop.run_until_complete(driver.cdp_base.update_targets())
+    loop.run_until_complete(driver.cdp_base.wait(0.02))
     page = loop.run_until_complete(
         driver.cdp_base.get(url, **kwargs)
     )
@@ -3851,6 +3853,7 @@ def get_remote_driver(
             device_height,
             device_pixel_ratio,
         )
+        chrome_options.add_argument("--use-mock-keychain")
         capabilities = webdriver.ChromeOptions().to_capabilities()
         # Set custom desired capabilities
         selenoid = False
@@ -4031,6 +4034,7 @@ def get_remote_driver(
             device_height,
             device_pixel_ratio,
         )
+        edge_options.add_argument("--use-mock-keychain")
         capabilities = webdriver.EdgeOptions().to_capabilities()
         # Set custom desired capabilities
         selenoid = False
@@ -5074,11 +5078,7 @@ def get_local_driver(
                 device_height,
                 device_pixel_ratio,
             )
-            if (
-                (binary_location and "chromium_drivers" in binary_location)
-                or (binary_location and "Chromium.app" in binary_location)
-            ):
-                chrome_options.add_argument("--use-mock-keychain")
+            chrome_options.add_argument("--use-mock-keychain")
             use_version = "latest"
             major_chrome_version = None
             saved_mcv = None
@@ -5661,6 +5661,9 @@ def get_local_driver(
                                         device_height,
                                         device_pixel_ratio,
                                     )
+                                    headless_options.add_argument(
+                                        "--use-mock-keychain"
+                                    )
                                     if (
                                         not path_chromedriver
                                         or (
@@ -5917,6 +5920,7 @@ def get_local_driver(
                         device_height,
                         device_pixel_ratio,
                     )
+                    headless_options.add_argument("--use-mock-keychain")
                     args = " ".join(sys.argv)
                     if "-n" in sys.argv or " -n=" in args or args == "-c":
                         chromedriver_fixing_lock = fasteners.InterProcessLock(

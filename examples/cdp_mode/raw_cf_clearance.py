@@ -10,8 +10,7 @@ def get_cf_clearance_cookie(sb):
 
 sb = sb_cdp.Chrome()
 sb.goto("https://gitlab.com/users/sign_in")
-sb.sleep(3)  # Wait for CAPTCHA to load
-sb.solve_captcha()  # (Only if found)
+sb.solve_captcha()
 sb.sleep(2)  # Wait for CAPTCHA success
 cf_cookie = get_cf_clearance_cookie(sb)
 if cf_cookie:

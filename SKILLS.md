@@ -127,9 +127,8 @@ sb.quit()
 ```python
 from seleniumbase import SB
 
-with SB(uc=True, test=True, locale="en") as sb:
+with SB(uc=True, test=True) as sb:
     sb.activate_cdp_mode("https://gitlab.com/users/sign_in")
-    sb.sleep(2)
     sb.solve_captcha()   # does nothing if no CAPTCHA is present
     sb.assert_element('label[for="user_login"]')
 ```

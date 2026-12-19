@@ -1,8 +1,8 @@
 # mkdocs dependencies for generating the seleniumbase.io website
 # For docs generation, you'll need Python 3.11 or newer
 
-regex>=2026.12.10
-platformdirs>=4.15.1
+regex>=2026.12.19
+platformdirs>=4.16.0
 nab>=0.0.34
 backrefs>=8.3.2
 pymdown-extensions>=14.0
