@@ -1267,11 +1267,19 @@ class Tab(Connection):
         else:
             path = pathlib.Path(filename)
         path.parent.mkdir(parents=True, exist_ok=True)
-        data = await self.send(
-            cdp.page.capture_screenshot(
-                format_=format, capture_beyond_viewport=full_page
+        try:
+            data = await self.send(
+                cdp.page.capture_screenshot(
+                    format_=format, capture_beyond_viewport=full_page
+                )
             )
-        )
+        except Exception:
+            await self.sleep(0.1)
+            data = await self.send(
+                cdp.page.capture_screenshot(
+                    format_=format, capture_beyond_viewport=full_page
+                )
+            )
         if not data:
             raise ProtocolException(
                 "Could not take screenshot. "
@@ -1309,7 +1317,11 @@ class Tab(Connection):
         else:
             path = pathlib.Path(filename)
         path.parent.mkdir(parents=True, exist_ok=True)
-        data, _ = await self.send(cdp.page.print_to_pdf())
+        try:
+            data, _ = await self.send(cdp.page.print_to_pdf())
+        except Exception:
+            await self.sleep(0.1)
+            data, _ = await self.send(cdp.page.print_to_pdf())
         if not data:
             raise ProtocolException("Could not save PDF.")
         data_bytes = base64.b64decode(data)
