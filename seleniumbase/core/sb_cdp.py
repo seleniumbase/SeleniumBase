@@ -180,6 +180,14 @@ class CDPMethods():
             pass
         except Exception:
             pass
+        with suppress(Exception):
+            # This section calls solve_captcha() automatically as needed
+            if "..." in self.get_title() or "…" in self.get_title():
+                time.sleep(0.55)  # See if resolved automatically
+                if "..." in self.get_title() or "…" in self.get_title():
+                    self.solve_captcha()
+                    time.sleep(0.15)
+                    self.loop.run_until_complete(self.page.wait(0.05))
 
     def activate_cdp_mode(self, url=None, **kwargs):
         """If calling this method from here, then it was likely done
@@ -4068,4 +4076,14 @@ class Chrome(CDPMethods):
             pass
         except Exception:
             pass
+        with suppress(Exception):
+            # This section calls solve_captcha() automatically as needed
+            title = loop.run_until_complete(page.get_title())
+            if "..." in title or "…" in title:
+                time.sleep(0.65)  # See if resolved automatically
+                title = loop.run_until_complete(page.get_title())
+                if "..." in title or "…" in title:
+                    loop.run_until_complete(page.solve_captcha())
+                    time.sleep(0.15)
+                    loop.run_until_complete(page.wait(0.05))
         super().__init__(loop, page, driver)
