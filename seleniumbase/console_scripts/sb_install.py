@@ -19,14 +19,15 @@ Examples:
     sbase get chromedriver
     sbase get geckodriver
     sbase get edgedriver
-    sbase get chromedriver 156
-    sbase get chromedriver 156.0.8078.80
+    sbase get chromedriver 157
+    sbase get chromedriver 157.0.8103.78
     sbase get chromedriver stable
     sbase get chromedriver beta
     sbase get chromedriver -p
     sbase get chromium
-    sbase get chromium --revision=1639046
-    sbase get cft 156
+    sbase get chromium --revision=1710784
+    sbase get chromium --latest
+    sbase get cft 157
     sbase get chs
 Output:
     Downloads driver/binary to seleniumbase/drivers/
@@ -91,20 +92,21 @@ def invalid_run_command():
     exp += "         VERSION  Driver/binary version to download.\n"
     exp += "                   (Otherwise detects the version)\n"
     exp += "      --revision  The Chromium revision to download.\n"
-    exp += "                   (Otherwise downloads the latest)\n"
+    exp += '                   (Use "latest" to get the latest)\n'
     exp += "    -p OR --path  Also copy driver to /usr/local/bin\n"
     exp += "Examples:\n"
     exp += "    sbase get chromedriver\n"
     exp += "    sbase get geckodriver\n"
     exp += "    sbase get edgedriver\n"
-    exp += "    sbase get chromedriver 156\n"
-    exp += "    sbase get chromedriver 156.0.8078.80\n"
+    exp += "    sbase get chromedriver 157\n"
+    exp += "    sbase get chromedriver 157.0.8103.78\n"
     exp += "    sbase get chromedriver stable\n"
     exp += "    sbase get chromedriver beta\n"
     exp += "    sbase get chromedriver -p\n"
     exp += "    sbase get chromium\n"
-    exp += "    sbase get chromium --revision=1639046\n"
-    exp += "    sbase get cft 156\n"
+    exp += "    sbase get chromium --revision=1710784\n"
+    exp += "    sbase get chromium --latest\n"
+    exp += "    sbase get cft 157\n"
     exp += "    sbase get chs\n"
     exp += "Output:\n"
     exp += "    Downloads driver/binary to seleniumbase/drivers/\n"
