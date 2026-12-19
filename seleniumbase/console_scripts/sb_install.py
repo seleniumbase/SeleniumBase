@@ -74,6 +74,7 @@ LOCAL_PATH = "/usr/local/bin/"  # On Mac and Linux systems
 DEFAULT_CHROMEDRIVER_VERSION = "114.0.5735.90"  # (If can't find LATEST_STABLE)
 DEFAULT_GECKODRIVER_VERSION = "v0.37.1"
 DEFAULT_EDGEDRIVER_VERSION = "115.0.1901.183"  # (If can't find LATEST_STABLE)
+DEFAULT_CHROMIUM_REVISION = "1710784"
 
 
 def invalid_run_command():
@@ -756,8 +757,10 @@ def main(override=None, intel_for_uc=None, force_uc=None):
             else:
                 platform_code = "Win"
             file_name = "chrome-win.zip"
-        revision = get_chromium_latest_revision(platform_code)
+        revision = DEFAULT_CHROMIUM_REVISION
         arg_join = " ".join(sys.argv)
+        if "--latest" in arg_join:
+            revision = get_chromium_latest_revision(platform_code)
         if "--revision" in arg_join:
             rev_str = None
             if "--revision=" in arg_join:
@@ -770,7 +773,9 @@ def main(override=None, intel_for_uc=None, force_uc=None):
                 elif rev_str.startswith("'") and rev_str.endswith("'"):
                     rev_str = rev_str[1:-1]
                 with suppress(Exception):
-                    if int(rev_str) > 1000000:
+                    if rev_str.lower() == "latest":
+                        revision = get_chromium_latest_revision(platform_code)
+                    elif int(rev_str) > 1000000:
                         revision = rev_str
                     else:
                         print(
