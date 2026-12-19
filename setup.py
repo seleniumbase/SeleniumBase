@@ -175,9 +175,9 @@ setup(
         'websockets~=16.1.1;python_version=="3.10"',
         'websockets>=17.4;python_version>="3.11"',
         'filelock==4.1.0;python_version=="3.10"',
-        'filelock>=4.6.1;python_version>="3.11"',
+        'filelock>=4.7.0;python_version>="3.11"',
         'fasteners>=0.20',
-        'mycdp>=1.4.2',
+        'mycdp>=1.4.3',
         'pynose>=1.5.6',
         'typing-extensions>=4.16.0',
         'sbvirtualdisplay>=1.4.0',
@@ -262,7 +262,8 @@ setup(
         #  exposes SeleniumBase's Pure CDP Mode as tools for MCP clients.
         #  Example usage: `mcp dev server.py`)
         "mcp": [
-            "mcp[cli]>=2.3.0,<3.0.0",
+            'mcp[cli]>=2.3.0,<3.0.0;python_version=="3.10"',
+            'mcp[cli]>=2.4.0,<3.0.0;python_version>="3.11"',
         ],
         # pip install -e .[mss]
         # (An optional library for tile_windows() in CDP Mode.)
@@ -299,7 +300,7 @@ setup(
         # pip install -e .[playwright]
         # (For the Playwright integration.)
         "playwright": [
-            'playwright>=1.66.0',
+            'playwright>=1.66.1',
             'greenlet>=3.5.6',
         ],
         # pip install -e .[pyautogui]
@@ -310,7 +311,7 @@ setup(
         # pip install -e .[uv]
         # (For the MCP integration and more.)
         "uv": [
-            "uv>=0.13.17"
+            "uv>=0.14.0"
         ],
     },
     packages=[
