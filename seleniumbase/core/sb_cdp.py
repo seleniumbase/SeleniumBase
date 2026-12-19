@@ -1670,13 +1670,13 @@ class CDPMethods():
         failure = False
         message = ""
         all_text = None
+        plural = "s"
+        if timeout == 1:
+            plural = ""
         try:
             element = self.find_element(selector, timeout=timeout)
         except Exception:
             failure = True
-            plural = "s"
-            if timeout == 1:
-                plural = ""
             msg = "\n Element {%s} was not found after %s second%s!"
             message = msg % (selector, timeout, plural)
         if failure:
