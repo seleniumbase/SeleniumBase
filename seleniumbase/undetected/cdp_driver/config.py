@@ -229,27 +229,30 @@ class Config:
         self._default_browser_args = [
             "--window-size=%s,%s" % (start_width, start_height),
             "--window-position=%s,%s" % (start_x, start_y),
-            "--no-first-run",
-            "--no-service-autorun",
-            "--disable-auto-reload",
-            "--no-default-browser-check",
             "--homepage=about:blank",
             "--no-pings",
+            "--no-first-run",
+            "--no-service-autorun",
+            "--no-default-browser-check",
+            "--aggressive-cache-discard",
             "--enable-unsafe-extension-debugging",
-            "--wm-window-animations-disabled",
-            "--animation-duration-scale=0",
             "--enable-privacy-sandbox-ads-apis",
             "--safebrowsing-disable-download-protection",
             '--simulate-outdated-no-au="Tue, 31 Dec 2099 23:59:59 GMT"',
             "--ash-no-nudges",
             "--password-store=basic",
+            "--dns-prefetch-disable",
+            "--metrics-recording-only",
             "--deny-permission-prompts",
+            "--hide-crash-restore-bubble",
             "--disable-breakpad",
+            "--disable-hang-monitor",
             "--disable-prompt-on-repost",
             "--disable-application-cache",
             "--disable-password-generation",
             "--disable-save-password-bubble",
             "--disable-single-click-autofill",
+            "--disable-session-crashed-bubble",
             "--disable-background-timer-throttling",
             "--disable-search-engine-choice-screen",
             "--disable-background-networking",
@@ -258,7 +261,6 @@ class Config:
             "--disable-device-discovery-notifications",
             "--disable-top-sites",
             "--disable-translate",
-            "--dns-prefetch-disable",
             "--disable-renderer-backgrounding",
             "--disable-dev-shm-usage",
         ]
@@ -338,12 +340,10 @@ class Config:
             "--disable-features=IsolateOrigins,site-per-process,Translate,"
             "InsecureDownloadWarnings,DownloadBubble,DownloadBubbleV2,"
             "OptimizationTargetPrediction,OptimizationGuideModelDownloading,"
-            "SidePanelPinning,UserAgentClientHint,PrivacySandboxSettings4,"
+            "SidePanelPinning,ComponentUpdater,NetworkPrediction,"
             "OptimizationHintsFetching,InterestFeedContentSuggestions,"
-            "ComponentUpdater,NetworkPrediction,"
-            "DisableLoadExtensionCommandLineSwitch,WebAuthentication,"
-            "OmniboxUIFeedback,OmniboxPopupShortcut,PasskeyAuth,"
-            "DialMediaRouteProvider,WebRtcHideLocalIpsWithMdns"
+            "DisableLoadExtensionCommandLineSwitch,DialMediaRouteProvider,"
+            "OmniboxUIFeedback,OmniboxPopupShortcut"
         ]
         if self.expert:
             args += [
@@ -434,8 +434,7 @@ def get_default_preferences(lang=None, proxy=None):
         }
     prefs["webrtc"] = {
         "ip_handling_policy": "disable_non_proxied_udp",
-        "multiple_routes_enabled": False,
-        "nonproxied_udp_enabled": False,
+        "force_webrtc_ip_handling_policy": True,
     }
     return prefs
 

@@ -2825,18 +2825,19 @@ def _set_chrome_options(
     included_disabled_features.append("DownloadBubbleV2")
     included_disabled_features.append("InsecureDownloadWarnings")
     included_disabled_features.append("InterestFeedContentSuggestions")
-    included_disabled_features.append("PrivacySandboxSettings4")
     included_disabled_features.append("SidePanelPinning")
-    included_disabled_features.append("UserAgentClientHint")
     included_disabled_features.append("DisableLoadExtensionCommandLineSwitch")
     included_disabled_features.append("NetworkPrediction")
-    included_disabled_features.append("WebAuthentication")
-    included_disabled_features.append("PasskeyAuth")
     included_disabled_features.append("DialMediaRouteProvider")
-    included_disabled_features.append("WebRtcHideLocalIpsWithMdns")
     if is_uc:
         included_disabled_features.append("IsolateOrigins")
         included_disabled_features.append("site-per-process")
+    else:
+        included_disabled_features.append("WebAuthentication")
+        included_disabled_features.append("PasskeyAuth")
+        included_disabled_features.append("WebRtcHideLocalIpsWithMdns")
+        included_disabled_features.append("PrivacySandboxSettings4")
+        included_disabled_features.append("UserAgentClientHint")
     for item in extra_disabled_features:
         if item not in included_disabled_features:
             included_disabled_features.append(item)
@@ -2874,10 +2875,7 @@ def _set_chrome_options(
     ):
         chrome_options.add_argument("--no-pings")
         chrome_options.add_argument("--homepage=chrome://version/")
-        chrome_options.add_argument("--animation-duration-scale=0")
-        chrome_options.add_argument("--wm-window-animations-disabled")
         chrome_options.add_argument("--enable-privacy-sandbox-ads-apis")
-        chrome_options.add_argument("--disable-auto-reload")
         chrome_options.add_argument("--disable-background-timer-throttling")
         if not enable_popup_blocking:
             # Prevent new tabs opened by Selenium from being blocked:
