@@ -1,6 +1,6 @@
 from seleniumbase import sb_cdp
 
-sb = sb_cdp.Chrome(incognito=True)
+sb = sb_cdp.Chrome()
 sb.goto("https://www.planetminecraft.com/account")
 sb.assert_element('input[name="login"]')
 sb.type('input[name="email"]', "test@example.com")

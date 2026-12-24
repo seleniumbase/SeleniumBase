@@ -1,7 +1,7 @@
 import json
 from seleniumbase import sb_cdp
 
-sb = sb_cdp.Chrome(guest=True)
+sb = sb_cdp.Chrome()
 sb.goto("https://www.yelp.com/")
 sb.sleep(1.6)
 sb.solve_captcha()

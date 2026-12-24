@@ -133,7 +133,7 @@ with SB(uc=True, test=True) as sb:
     sb.assert_element('label[for="user_login"]')
 ```
 
-Or in Pure CDP Mode: `sb = sb_cdp.Chrome(incognito=True); sb.goto(url); sb.sleep(2); sb.solve_captcha()`.
+Or in Pure CDP Mode: `sb = sb_cdp.Chrome(); sb.goto(url); sb.sleep(2); sb.solve_captcha()`.
 
 **Guidance**
 - Prefer **CDP Mode** (via `activate_cdp_mode` or `sb_cdp`) for maximum stealth. UC Mode alone is the older path.
@@ -149,7 +149,7 @@ Or in Pure CDP Mode: `sb = sb_cdp.Chrome(incognito=True); sb.goto(url); sb.sleep
 from playwright.sync_api import sync_playwright
 from seleniumbase import sb_cdp
 
-sb = sb_cdp.Chrome(guest=True)
+sb = sb_cdp.Chrome()
 endpoint_url = sb.get_endpoint_url()
 
 with sync_playwright() as p:

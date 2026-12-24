@@ -1,6 +1,6 @@
 from seleniumbase import sb_cdp
 
-sb = sb_cdp.Chrome(guest=True, ad_block=True)
+sb = sb_cdp.Chrome(ad_block=True)
 sb.goto("https://pixelscan.net/fingerprint-check")
 sb.remove_element("div.header-promo")
 sb.sleep(1.8)

@@ -1,7 +1,7 @@
 import atexit
 from seleniumbase import Driver
 
-driver = Driver(uc=True, guest=True)
+driver = Driver(uc=True)
 atexit.register(driver.quit)
 driver.activate_cdp_mode()
 driver.open("www.planetminecraft.com/account")

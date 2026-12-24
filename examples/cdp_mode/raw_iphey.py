@@ -1,6 +1,6 @@
 from seleniumbase import SB
 
-with SB(uc=True, test=True, guest=True) as sb:
+with SB(uc=True, test=True) as sb:
     sb.activate_cdp_mode()
     sb.goto("https://iphey.com")
     sb.sleep(5)

@@ -1,6 +1,6 @@
 from seleniumbase import SB
 
-with SB(uc=True, test=True, locale="en", guest=True) as sb:
+with SB(uc=True, test=True, locale="en") as sb:
     sb.activate_cdp_mode()
     sb.goto("www.ralphlauren.com.au/women/clothing/dresses-and-jumpsuits")
     sb.sleep(2.2)

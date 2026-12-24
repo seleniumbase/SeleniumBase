@@ -7,7 +7,7 @@ from seleniumbase import cdp_driver
 # Log in to Swag Labs and save cookies
 async def get_login_cookies():
     url = "https://www.saucedemo.com"
-    driver = await cdp_driver.start_async(incognito=True)
+    driver = await cdp_driver.start_async()
     page = await driver.get(url)
     await page.type("#user-name", "standard_user")
     await page.type("#password", "secret_sauce")

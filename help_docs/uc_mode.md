@@ -71,14 +71,12 @@ with SB(uc=True, test=True) as sb:
 
 <img src="https://seleniumbase.github.io/other/turnstile_click.jpg" title="SeleniumBase" width="440">
 
-Sometimes you need to add <code translate="no">incognito=True</code> with <code translate="no">uc=True</code> to maximize your anti-detection abilities. (Some websites can detect you if you don't do that.)
-
 👤 Here's a <a href="https://github.com/seleniumbase/SeleniumBase/blob/master/examples/raw_ahrefs.py">UC Mode example</a> where a CAPTCHA appears after submitting a form:
 
 ```python
 from seleniumbase import SB
 
-with SB(uc=True, test=True, incognito=True, locale="en") as sb:
+with SB(uc=True, test=True, locale="en") as sb:
     sb.goto("https://ahrefs.com/website-authority-checker")
     search_term = "github.com/seleniumbase/SeleniumBase"
     sb.type('input[placeholder="Enter domain"]', search_term)
@@ -102,7 +100,7 @@ with SB(uc=True, test=True, incognito=True, locale="en") as sb:
 👤 <b>On Linux</b>, use `sb.solve_captcha()` to handle CAPTCHAs:
 
 ```python
-with SB(uc=True, test=True, incognito=True) as sb:
+with SB(uc=True, test=True) as sb:
     sb.goto("https://www.virtualmanager.com/en/login")
     sb.sleep(1.5)
     print(sb.get_page_title())
@@ -128,7 +126,7 @@ The 2nd <code translate="no">print()</code> outputs the expected page title, whi
 ```python
 from seleniumbase import SB
 
-with SB(uc=True, test=True, guest=True) as sb:
+with SB(uc=True, test=True) as sb:
     sb.activate_cdp_mode(ad_block=True)
     sb.goto("https://pixelscan.net/fingerprint-check")
     sb.remove_element("div.header-promo")

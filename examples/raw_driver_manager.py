@@ -11,7 +11,7 @@ try:
 finally:
     driver.quit()
 
-driver = Driver(browser="chrome", headless=False)
+driver = Driver()
 try:
     driver.goto("seleniumbase.io/apps/calculator")
     driver.click('[id="4"]')

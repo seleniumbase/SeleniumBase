@@ -1,6 +1,6 @@
 from seleniumbase import SB
 
-with SB(uc=True, test=True, locale="en", incognito=True) as sb:
+with SB(uc=True, test=True, locale="en") as sb:
     sb.activate_cdp_mode()
     sb.goto("https://www.radwell.com/en-US/Search/Advanced/")
     sb.sleep(1)

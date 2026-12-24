@@ -1,7 +1,7 @@
 """Test Stop & Shop search. Non-US IPs might be blocked."""
 from seleniumbase import SB
 
-with SB(uc=True, test=True, guest=True) as sb:
+with SB(uc=True, test=True) as sb:
     sb.activate_cdp_mode()
     sb.goto("https://stopandshop.com/")
     sb.sleep(1.6)

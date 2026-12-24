@@ -50,7 +50,7 @@ sb.goto("https://example.com")
 ```python
 from seleniumbase import sb_cdp
 
-sb = sb_cdp.Chrome(incognito=True)
+sb = sb_cdp.Chrome()
 sb.goto("https://gitlab.com/users/sign_in")
 sb.solve_captcha()
 sb.highlight('h1:contains("GitLab")')
@@ -124,7 +124,7 @@ That disconnects WebDriver from Chrome (which prevents detection), and gives you
 ```python
 from seleniumbase import SB
 
-with SB(uc=True, test=True, incognito=True) as sb:
+with SB(uc=True, test=True) as sb:
     sb.activate_cdp_mode()
     sb.goto("https://www.planetminecraft.com/account")
     sb.assert_element('input[name="login"]')
@@ -184,7 +184,7 @@ To find out if WebDriver is connected or disconnected, call:
 ```python
 from seleniumbase import sb_cdp
 
-sb = sb_cdp.Chrome(locale="en-US,en", guest=True)
+sb = sb_cdp.Chrome(locale="en-US,en")
 sb.goto("https://www.walmart.com/")
 sb.sleep(1)
 sb.click('input[aria-label="Search"]')
@@ -280,7 +280,7 @@ with SB(uc=True, test=True, locale="en", ad_block=True) as sb:
 ```python
 from seleniumbase import sb_cdp
 
-sb = sb_cdp.Chrome(locale="en-US,en", guest=True)
+sb = sb_cdp.Chrome(locale="en-US,en")
 sb.goto("https://www.hyatt.com/")
 sb.sleep(3.6)
 sb.click_if_visible('button[aria-label="Close"]')
@@ -328,7 +328,7 @@ sb.quit()
 ```python
 from seleniumbase import SB
 
-with SB(uc=True, test=True, locale="en", guest=True) as sb:
+with SB(uc=True, test=True, locale="en") as sb:
     sb.activate_cdp_mode()
     sb.goto("https://www.bestwestern.com/en_US.html")
     sb.sleep(3)

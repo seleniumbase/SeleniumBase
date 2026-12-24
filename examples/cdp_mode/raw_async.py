@@ -34,15 +34,12 @@ if __name__ == "__main__":
     page = loop.run_until_complete(driver.get("about:blank"))
     loop.run_until_complete(page.set_locale("en"))
     loop.run_until_complete(page.get("https://www.pokemon.com/us"))
-    time.sleep(3)
+    time.sleep(2)
     with suppress(Exception):
         selector = "button#onetrust-reject-all-handler"
-        element = loop.run_until_complete(page.select(selector, timeout=1))
+        element = loop.run_until_complete(page.select(selector, timeout=2))
         loop.run_until_complete(element.click_async())
         time.sleep(1)
-    element = loop.run_until_complete(page.select("span.icon_pokeball"))
-    loop.run_until_complete(element.click_async())
-    time.sleep(2)
     print(loop.run_until_complete(page.evaluate("document.title")))
     time.sleep(1)
     driver.quit()
