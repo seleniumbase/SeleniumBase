@@ -352,7 +352,7 @@ class UCPresentationClass(BaseCase):
         )
         self.begin_presentation(filename="uc_presentation.html")
 
-        with SB(uc=True, test=True, guest=True) as sb:
+        with SB(uc=True, test=True) as sb:
             sb.activate_cdp_mode()
             sb.goto("www.planetminecraft.com/account/sign_in/")
             sb.sleep(1)
@@ -717,7 +717,7 @@ class UCPresentationClass(BaseCase):
         )
         self.begin_presentation(filename="uc_presentation.html")
 
-        with SB(uc=True, test=True, locale="en", guest=True) as sb:
+        with SB(uc=True, test=True, locale="en") as sb:
             sb.activate_cdp_mode()
             sb.goto("https://www.bestwestern.com/en_US.html")
             sb.sleep(3)
@@ -757,7 +757,7 @@ class UCPresentationClass(BaseCase):
         )
         self.begin_presentation(filename="uc_presentation.html")
 
-        with SB(uc=True, test=True, locale="en", guest=True, pls="none") as sb:
+        with SB(uc=True, test=True, locale="en", pls="none") as sb:
             sb.activate_cdp_mode()
             sb.goto("https://www.priceline.com")
             sb.sleep(3)

@@ -1,6 +1,6 @@
 from seleniumbase import sb_cdp
 
-sb = sb_cdp.Chrome(ad_block=True, incognito=True)
+sb = sb_cdp.Chrome(ad_block=True)
 url = "https://www.randymajors.org/what-time-zone-am-i-in"
 sb.goto(url, tzone="Asia/Kolkata", geoloc=(26.863, 80.94))
 sb.remove_elements("#right-sidebar")

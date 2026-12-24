@@ -1,7 +1,7 @@
 """An example of bypassing PerimeterX detection on Priceline."""
 from seleniumbase import SB
 
-with SB(uc=True, test=True, locale="en", guest=True, pls="none") as sb:
+with SB(uc=True, test=True, locale="en", pls="none") as sb:
     sb.activate_cdp_mode()
     sb.goto("https://www.priceline.com")
     sb.sleep(3)

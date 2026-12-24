@@ -28,5 +28,5 @@ for item in items:
             price = price.replace("Sale Price", "").strip().split("\n")[0]
             print(f"* <====== {num} ======>")
             print(title)
-            print(price.strip().split("\n")[0])
+            print(price)
 print(f"*** {num} total items found!")

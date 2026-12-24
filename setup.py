@@ -189,7 +189,7 @@ setup(
         'colorama>=0.4.6',
         'psutil>=7.2.2',
         'pyyaml>=6.0.5',
-        'pygments>=2.20.1',
+        'pygments>=2.21.1',
         'pyreadline3>=3.5.4;platform_system=="Windows"',
         'tabcompleter>=1.4.1',
         'pdbp>=1.9.0',
@@ -223,7 +223,7 @@ setup(
         'parameterized==0.9.0',
         'behave==1.2.6',  # Newer ones had issues
         'soupsieve~=2.10.0;python_version<"3.11.5"',
-        'soupsieve~=4.1.5;python_version>="3.11.5"',
+        'soupsieve~=4.1.6;python_version>="3.11.5"',
         'beautifulsoup4~=4.15.0',
         'python-xlib==0.33;platform_system=="Linux"',
         'PyAutoGUI>=0.9.54;platform_system=="Linux"',
@@ -263,7 +263,7 @@ setup(
         #  Example usage: `mcp dev server.py`)
         "mcp": [
             'mcp[cli]>=2.3.0,<3.0.0;python_version=="3.10"',
-            'mcp[cli]>=2.4.0,<3.0.0;python_version>="3.11"',
+            'mcp[cli]>=2.4.1,<3.0.0;python_version>="3.11"',
         ],
         # pip install -e .[mss]
         # (An optional library for tile_windows() in CDP Mode.)

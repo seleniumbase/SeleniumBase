@@ -463,8 +463,8 @@ class Connection(metaclass=CantTouchThis):
                 )
             if primary_entry:
                 grease_char = "A"
-                grease_name = f"Not.{grease_char}/Brand"
-                grease_major = "24"
+                grease_name = f"Not/{grease_char})Brand"
+                grease_major = "8"
                 ordered.append(
                     (
                         grease_name,

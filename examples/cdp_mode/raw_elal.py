@@ -1,7 +1,7 @@
 import re
 from seleniumbase import SB
 
-with SB(uc=True, test=True, locale="en", incognito=True) as sb:
+with SB(uc=True, test=True, locale="en") as sb:
     sb.activate_cdp_mode()
     sb.goto("www.elal.com/flight-deals/en-us/flights-from-boston-to-tel-aviv")
     sb.sleep(5)

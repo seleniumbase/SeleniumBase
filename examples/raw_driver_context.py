@@ -5,7 +5,7 @@ with DriverContext() as driver:
     driver.goto("seleniumbase.io/")
     driver.highlight('img[alt="SeleniumBase"]', loops=6)
 
-with DriverContext(browser="chrome", incognito=True) as driver:
+with DriverContext() as driver:
     driver.goto("seleniumbase.io/apps/calculator")
     driver.click('[id="4"]')
     driver.click('[id="2"]')

@@ -5,7 +5,7 @@ from seleniumbase import cdp_driver
 
 async def main():
     url = "https://muse.jhu.edu/verify"
-    driver = await cdp_driver.start_async(guest=True)
+    driver = await cdp_driver.start_async()
     page = await driver.get(url)
     await page.sleep(1.2)
     await page.solve_captcha()

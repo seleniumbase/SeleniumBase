@@ -361,6 +361,7 @@ class Tab(Connection):
             )
         if new_window and not new_tab:
             new_tab = True
+        result = None
         if new_tab:
             if (
                 getattr(sb_config, "incognito", None)
@@ -369,11 +370,11 @@ class Tab(Connection):
                     in ["comet"]
                 )
             ):
-                return await self.browser.get(
+                result = await self.browser.get(
                     url, new_tab=False, new_window=True, **kwargs
                 )
             else:
-                return await self.browser.get(
+                result = await self.browser.get(
                     url, new_tab=True, new_window=False, **kwargs
                 )
         else:
@@ -382,11 +383,34 @@ class Tab(Connection):
                     cdp.page.navigate(url)
                 )
                 await self
-                return self
+                result = self
             else:
-                return await self.browser.get(
+                result = await self.browser.get(
                     url, new_tab=False, new_window=False, **kwargs
                 )
+        with suppress(Exception):
+            await asyncio.wait_for(result.wait(), timeout=1)
+        with suppress(Exception):
+            # This section calls solve_captcha() automatically as needed
+            page_title = await self.get_title()
+            if "..." in page_title or "…" in page_title:
+                await asyncio.sleep(0.65)  # See if resolved automatically
+                if await asyncio.to_thread(shared_utils.is_linux):
+                    await asyncio.sleep(0.222)  # Add wait time on Linux
+                await result.wait(0.15)
+                with suppress(Exception):
+                    await asyncio.wait_for(result.wait(0.1), timeout=0.5)
+                page_title = await self.get_title()
+                if "..." in page_title or "…" in page_title:
+                    await result.wait(0.1)
+                    if shared_utils.is_linux():
+                        await asyncio.sleep(0.122)  # Add wait time on Linux
+                    await self.solve_captcha()
+                    await asyncio.sleep(0.055)
+                    await result.wait(0.055)
+                    with suppress(Exception):
+                        await asyncio.wait_for(result.wait(0.055), timeout=0.5)
+        return result
 
     async def open(self, url="about:blank"):
         return await self.get(url=url)

@@ -733,6 +733,29 @@ class Browser:
         # Give settings time to take effect
         await connection.sleep(0.25)
         await self.wait(0.05)
+        with suppress(Exception):
+            # This section calls solve_captcha() automatically as needed
+            conn = connection
+            page_title = await conn.get_title()
+            if "..." in page_title or "…" in page_title:
+                with suppress(Exception):
+                    await asyncio.wait_for(conn.wait(), timeout=1)
+                await asyncio.sleep(0.65)  # See if resolved automatically
+                if await asyncio.to_thread(shared_utils.is_linux):
+                    await asyncio.sleep(0.222)  # Add wait time on Linux
+                await conn.wait(0.15)
+                with suppress(Exception):
+                    await asyncio.wait_for(conn.wait(0.1), timeout=0.5)
+                page_title = await conn.get_title()
+                if "..." in page_title or "…" in page_title:
+                    await conn.wait(0.1)
+                    if shared_utils.is_linux():
+                        await asyncio.sleep(0.122)  # Add wait time on Linux
+                    await conn.solve_captcha()
+                    await asyncio.sleep(0.055)
+                    await conn.wait(0.055)
+                    with suppress(Exception):
+                        await asyncio.wait_for(conn.wait(0.055), timeout=0.5)
         return connection
 
     async def start(self=None) -> Browser:
