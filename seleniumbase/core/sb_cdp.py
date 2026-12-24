@@ -4075,9 +4075,9 @@ class Chrome(CDPMethods):
         page = loop.run_until_complete(driver.get(url))
         self.headless = driver.config.headless
         self.headed = not self.headless
-        wait_timeout = 30.0
+        wait_timeout = 45.0
         if hasattr(sb_config, "_cdp_proxy") and sb_config._cdp_proxy:
-            wait_timeout = 45.0
+            wait_timeout = 65.0
         try:
             loop.run_until_complete(
                 asyncio.wait_for(page.wait(), timeout=wait_timeout)
