@@ -1563,6 +1563,10 @@ class CDPMethods():
         self.switch_to_tab(-1)
 
     def open_new_tab(self, url=None, switch_to=True, **kwargs):
+        """Opens a new tab in the web browser.
+        If `switch_to=True` (default), it becomes the active tab.
+        (The active tab is the one being controlled by CDP Mode.)
+        (Only one browser tab can be active at a single time.)"""
         driver = self.driver
         if not isinstance(url, str):
             url = "about:blank"
@@ -1640,6 +1644,9 @@ class CDPMethods():
             self.switch_to_newest_tab()
 
     def switch_to_tab(self, tab):
+        """Switches CDP control to the tab given.
+        `tab` can be either the tab number (e.g. 0),
+        or a `cdp_util.Tab` object."""
         driver = self.driver
         if hasattr(driver, "cdp_base"):
             driver = driver.cdp_base
@@ -1652,22 +1659,30 @@ class CDPMethods():
         self.bring_active_window_to_front()
 
     def switch_to_newest_tab(self):
+        """Switches CDP control to newest tab that's still open."""
         self.switch_to_tab(-1)
 
     def close_active_tab(self):
         """Close the active tab.
         The active tab is the one currenly controlled by CDP.
-        The active tab MIGHT NOT be the currently visible tab!
-        (If a page opens a new tab, the new tab WON'T be active)
-        To switch the active tab, call: sb.switch_to_tab(tab)"""
+        The active tab might not be the currently visible tab.
+        When pages open new tabs, they aren't active at first.
+        To switch the active tab, call: sb.switch_to_tab(tab).
+        This method should be followed by one of these methods
+        to prevent `websockets.exceptions.InvalidStatus:`
+        `server rejected WebSocket connection: HTTP 500`:
+            * sb.switch_to_newest_tab()
+            * sb.switch_to_tab(tab)
+        """
         return self.loop.run_until_complete(self.page.close())
 
     def get_active_tab(self):
         """Return the active tab.
         The active tab is the one currenly controlled by CDP.
-        The active tab MIGHT NOT be the currently visible tab!
-        (If a page opens a new tab, the new tab WON'T be active)
-        To switch the active tab, call: sb.switch_to_tab(tab)"""
+        The active tab might not be the currently visible tab.
+        When pages open new tabs, they aren't active at first.
+        To switch the active tab, call: sb.switch_to_tab(tab)
+        or sb.switch_to_newest_tab()."""
         return self.page
 
     def get_tabs(self):

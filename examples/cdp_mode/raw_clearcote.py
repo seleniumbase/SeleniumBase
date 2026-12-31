@@ -10,13 +10,13 @@ with SB(uc=True, test=True, epb=True) as sb:
     sb.select_option_by_text("select", "Mouse")
     sb.click('button:contains("Run the audit")')
     sb.sleep(6)
-    sb.assert_element("div.text-successText", timeout=15)
+    sb.assert_element("p.au-score b")
     try:
-        sb.assert_text("100", "div.text-successText", timeout=5)
-        sb.highlight("div.text-successText")
+        sb.assert_text("100", "p.au-score b", timeout=15)
+        sb.highlight('p.au-score b:contains("100")')
         print(" ✅ The browser fingerprint is clean! Score: 100")
     except Exception:
-        score = sb.get_text("div.text-successText")
+        score = sb.get_text("p.au-score b")
         print(f" ❌ Fingerprint tampering detected! Score: {score}")
     sb.sleep(1)
     folder = "downloaded_files"

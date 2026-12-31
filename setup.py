@@ -169,7 +169,7 @@ setup(
         'packaging>=26.4',
         'setuptools>=84.2.1',
         'wheel>=0.48.0',
-        'attrs>=26.1.0',
+        'attrs>=26.2.0',
         'certifi>=2026.11.20',
         'exceptiongroup>=1.3.2',
         'websockets~=16.1.1;python_version=="3.10"',
@@ -177,7 +177,7 @@ setup(
         'filelock==4.1.0;python_version=="3.10"',
         'filelock>=4.7.0;python_version>="3.11"',
         'fasteners>=0.20',
-        'mycdp>=1.4.3',
+        'mycdp>=1.4.4',
         'pynose>=1.5.6',
         'typing-extensions>=4.16.0',
         'sbvirtualdisplay>=1.4.0',
@@ -244,7 +244,7 @@ setup(
         # Usage: coverage run -m pytest; coverage html; coverage report
         "coverage": [
             'coverage>=7.16.2;python_version=="3.10"',
-            'coverage>=7.18.0;python_version>="3.11"',
+            'coverage>=7.18.1;python_version>="3.11"',
             'pytest-cov>=7.1.0',
         ],
         # pip install -e .[flake8]
