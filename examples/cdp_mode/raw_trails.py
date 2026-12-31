@@ -3,7 +3,7 @@ from seleniumbase import SB
 with SB(uc=True, test=True) as sb:
     sb.activate_cdp_mode()
     sb.goto("https://www.alltrails.com/")
-    sb.sleep(4.5)
+    sb.sleep(2.5)
     sb.hover_element("body")
     sb.sleep(0.5)
     sb.click_if_visible("button.osano-cm-close")
