@@ -3371,9 +3371,9 @@ def get_driver(
             binary_location = None
         elif binary_location.endswith("/") or binary_location.endswith("\\"):
             log_d(
-                "\nWarning: The Chromium binary path must be a full path "
-                "that includes the browser filename at the end of it!"
-                "\n(Will use default settings...)\n" % binary_location
+                "\nWarning: The Chromium binary specified (%s) was NOT a "
+                "full path that ended with the browser filename!"
+                "\n(Will use default settings instead...)\n" % binary_location
             )
             # Example of a valid binary location path - MacOS:
             # "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
